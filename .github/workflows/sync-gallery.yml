@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write          # כדי להפעיל את archive-gallery.yml אחרי הדחיפה
 
 concurrency:
   group: site-content      # לא רץ במקביל לפרסום המאמרים
@@ -35,31 +35,34 @@ jobs:
         # סומנה "הצליח" שלושה שבועות בזמן שהטוקן של הדרייב פג (13.9–27.9.2026).
         shell: bash
         run: python tools/sync_gallery_images.py | tee "$RUNNER_TEMP/sync.log"
-      - name: Open a pull request for review
+      - name: Publish to main
+        # מ-30.11.2026 (החלטת כוכבית): דוחף ישר ל-main, בלי PR. הסיבה: PR 22 עמד פתוח
+        # מ-25.10 עד 23.11 ואף אחד לא מיזג אותו, אז חודש של תמונות לא עלה לאתר.
+        # דחיפה עם GITHUB_TOKEN לא מפעילה workflows אחרים, ולכן ניקוי הדרייב
+        # (archive-gallery.yml) מופעל במפורש בסוף.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
-            echo "אין תמונות חדשות — אין מה לפתוח"
+            echo "אין תמונות חדשות"
             exit 0
           fi
           git config user.name "pardo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -B "$BRANCH"
           git add -A
           git commit -m "תמונות חדשות לגלריות (אוטומטי מהדרייב)"
-          git push --force origin "$BRANCH"
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            echo "הבקשה הקיימת עודכנה: $(gh pr list --head "$BRANCH" --state open --json url --jq '.[].url')"
-            exit 0
-          fi
-          BODY="התמונות ירדו מהדרייב, הוקטנו ונוספו לראש הגלריה. עברו על התמונות — מה שלא מתאים לגלריה, מחקו מהענף לפני המיזוג. אחרי המיזוג הדרייב יתנקה אוטומטית."
-          UNNAMED=$(sed -n 's/^NEEDS-NAME: /- /p' "$RUNNER_TEMP/sync.log" || true)
-          if [ -n "$UNNAMED" ]; then
-            NOTE="**התמונות האלה עלו בלי תיאור** — השם בדרייב היה שם מצלמה, ולא הצלחתי לכתוב להן תיאור. כדאי לתת להן תיאור בעברית בשורת ה-alt שבעמוד:"
-            BODY=$(printf '%s\n\n%s\n\n%s' "$BODY" "$NOTE" "$UNNAMED")
-          fi
-          gh pr create --base main --head "$BRANCH" \
-            --title "תמונות חדשות לגלריות" \
-            --body "$BODY" \
-            || echo "פתיחת ה-PR נכשלה. אפשר לפתוח ידנית: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BRANCH?expand=1"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          {
+            echo "### תמונות חדשות עלו לגלריות"
+            grep -E "^\[[a-z]+\] [a-z][0-9]+ <- " "$RUNNER_TEMP/sync.log" | sed "s/^/- /" || true
+            UNNAMED=$(sed -n 's/^NEEDS-NAME: /- /p' "$RUNNER_TEMP/sync.log" || true)
+            if [ -n "$UNNAMED" ]; then
+              echo ""
+              echo "**עלו בלי תיאור** (שם מצלמה בדרייב) — כדאי לתת להן תיאור בשורת ה-alt בעמוד:"
+              echo "$UNNAMED"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run archive-gallery.yml --ref main
+          # ענף ה-PR הישן כבר לא בשימוש
+          git push origin --delete "$BRANCH" 2>/dev/null || true
