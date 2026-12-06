@@ -1,0 +1,124 @@
+/* עיצוב משותף לטפסי הצהרת הבריאות (לייזר, קעקועים, איפור קבוע). עותק של העיצוב בטופס הפירסינג. */
+:root {
+    --bg: #f7f2ea;
+    --bg-alt: #efe6d8;
+    --card: #ffffff;
+    --ink: #3d2a2e;
+    --wine: #5e2b3a;
+    --wine-deep: #4a2230;
+    --mauve: #b79891;
+    --sand: #e4d4aa;
+    --gold: #c49a5a;
+    --muted: #8a7a72;
+    --danger: #a3312f;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Assistant', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+h1, h2 { font-family: 'Frank Ruhl Libre', serif; color: var(--wine); margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { border-bottom: 3px solid var(--gold); padding-bottom: 16px; margin-bottom: 24px; }
+header a { color: inherit; text-decoration: none; }
+.brand { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 26px; color: var(--wine); }
+.brand-sub { font-family: 'Cormorant Garamond', serif; letter-spacing: .25em; font-size: 12px; color: var(--muted); direction: ltr; text-align: right; }
+h1 { font-size: 28px; margin-top: 12px; }
+.lead { color: var(--muted); margin: 4px 0 0; }
+section {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(61, 42, 46, .06);
+}
+section[hidden] { display: none; }
+h2 { font-size: 20px; border-right: 4px solid var(--gold); padding-right: 10px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+label.field { display: block; font-weight: 600; font-size: 15px; }
+input[type=text], input[type=tel], input[type=date], textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid #d9cbbb;
+    border-radius: 8px;
+    font: inherit;
+    background: #fffdfa;
+    color: var(--ink);
+}
+input:focus, textarea:focus { outline: 2px solid var(--wine); outline-offset: 1px; }
+textarea { min-height: 70px; resize: vertical; }
+.hint { font-size: 14px; color: var(--muted); font-weight: 400; }
+.group-title { font-weight: 700; color: var(--wine); margin: 14px 0 6px; font-size: 15px; }
+.group-title:first-child { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid #d9cbbb;
+    border-radius: 999px;
+    cursor: pointer;
+    background: #fffdfa;
+    font-size: 15px;
+}
+.chip input:checked + span { background: var(--wine); border-color: var(--wine); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.q { padding: 12px 0; border-top: 1px solid var(--bg-alt); }
+.q:first-of-type { border-top: 0; padding-top: 0; }
+.q-text { font-weight: 600; }
+.yn { display: flex; gap: 18px; margin-top: 6px; }
+.yn label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.yn input, .check input { width: 20px; height: 20px; accent-color: var(--wine); flex-shrink: 0; }
+.details { margin-top: 8px; }
+.details[hidden] { display: none; }
+ul.risks { margin: 0; padding-right: 20px; }
+ul.risks li { margin-bottom: 6px; }
+ul.risks li::marker { color: var(--gold); }
+.risk-sub { font-weight: 700; color: var(--wine); margin: 16px 0 6px; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+.check input { margin-top: 3px; }
+.notice { background: #f9f1e4; border: 1px solid var(--sand); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.notice.block { background: #fbeaea; border-color: #e5b5b3; color: var(--danger); font-weight: 600; }
+.sig-box { position: relative; margin-top: 8px; }
+canvas.sig {
+    width: 100%;
+    height: 180px;
+    border: 1px dashed var(--mauve);
+    border-radius: 10px;
+    background: #fffdfa;
+    touch-action: none;
+    display: block;
+}
+.sig-clear {
+    position: absolute; top: 8px; left: 8px;
+    background: none; border: 1px solid #d9cbbb; border-radius: 6px;
+    font: inherit; font-size: 14px; padding: 2px 10px; cursor: pointer; color: var(--muted);
+}
+.err { color: var(--danger); font-size: 14px; font-weight: 600; margin-top: 4px; }
+.invalid { outline: 2px solid var(--danger) !important; outline-offset: 2px; border-radius: 8px; }
+.req { color: var(--danger); font-weight: 700; }
+.check.invalid > span::after { content: 'חובה לסמן כדי לשלוח את הטופס'; display: block; color: var(--danger); font-size: .85em; font-weight: 700; margin-top: 4px; }
+button.submit {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--wine);
+    color: #fff;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+}
+button.submit:hover { background: var(--wine-deep); }
+button.submit:disabled { opacity: .6; cursor: wait; }
+.hp { position: absolute; right: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#done { text-align: center; padding: 40px 20px; }
+#done h2 { border: 0; padding: 0; font-size: 26px; }
+footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
