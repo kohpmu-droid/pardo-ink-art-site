@@ -211,7 +211,10 @@
 
         <section>
             <h2>מידע חשוב: ידוע לי כי</h2>
-            <ul class="risks" id="risksGeneral"></ul>
+            <!-- כשנבחר רק אינטימי, הנוסח האינטימי כבר מכסה את הכללי ולכן הכללי מוסתר -->
+            <div id="risksGeneralWrap">
+                <ul class="risks" id="risksGeneral"></ul>
+            </div>
             <div id="risksComplexWrap" hidden>
                 <div class="risk-sub">פירסינג מורכב (סחוס, אינדסטריאל, דיית', רוק, סנאג, סרפייס, דרמל, פטמות)</div>
                 <ul class="risks" id="risksComplex"></ul>
@@ -427,7 +430,8 @@ function selected() {
 
 function levels() {
     const ls = new Set(selected().map((el) => el.dataset.level));
-    return { complex: ls.has('complex'), intimate: ls.has('intimate'), male: ls.has('intimate-male') };
+    const onlyIntimate = ls.size > 0 && [...ls].every((l) => l.startsWith('intimate'));
+    return { general: !onlyIntimate, complex: ls.has('complex'), intimate: ls.has('intimate'), male: ls.has('intimate-male') };
 }
 
 function age() {
@@ -450,6 +454,7 @@ function minorBlocked() {
 
 function refresh() {
     const lv = levels();
+    $('risksGeneralWrap').hidden = !lv.general;
     $('risksComplexWrap').hidden = !lv.complex;
     $('risksIntimateWrap').hidden = !lv.intimate;
     $('risksMaleWrap').hidden = !lv.male;
@@ -584,7 +589,7 @@ function payload() {
         } : null,
         health,
         risks: [
-            ...RISKS.general,
+            ...(lv.general ? RISKS.general : []),
             ...(lv.complex ? RISKS.complex : []),
             ...(lv.intimate ? RISKS.intimate : []),
             ...(lv.male ? RISKS.intimateMale : []),
