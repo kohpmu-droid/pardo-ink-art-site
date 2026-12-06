@@ -115,6 +115,8 @@
         }
         .err { color: var(--danger); font-size: 14px; font-weight: 600; margin-top: 4px; }
         .invalid { outline: 2px solid var(--danger) !important; outline-offset: 2px; border-radius: 8px; }
+        .req { color: var(--danger); font-weight: 700; }
+        .check.invalid > span::after { content: 'חובה לסמן כדי לשלוח את הטופס'; display: block; color: var(--danger); font-size: .85em; font-weight: 700; margin-top: 4px; }
         button.submit {
             width: 100%;
             padding: 14px;
@@ -141,7 +143,7 @@
         <a href="./"><div class="brand">PARDO INK ART</div>
         <div class="brand-sub">TATTOO · PIERCING STUDIO</div></a>
         <h1>הצהרת בריאות והסכמה מדעת · פירסינג</h1>
-        <p class="lead">ממלאים פעם אחת לפני הפירסינג, מהטלפון. זה לוקח כ-5 דקות.</p>
+        <p class="lead">ממלאים פעם אחת לפני הפירסינג, מהטלפון. זה לוקח כ-5 דקות.<br>שדות שמסומנים ב-<span class="req">*</span> הם חובה.</p>
     </header>
 
     <form id="form" novalidate>
@@ -171,7 +173,7 @@
         </section>
 
         <section>
-            <h2>סוג הפירסינג</h2>
+            <h2>סוג הפירסינג <span class="req">*</span></h2>
             <p class="hint" style="margin-top:0">אפשר לסמן יותר מאחד. לא בטוחים איך קוראים לזה? סמנו "אחר" ותארו במילים.</p>
             <div id="piercings"></div>
             <label class="field details" id="otherWrap" hidden>תיאור הפירסינג
@@ -236,13 +238,6 @@
 
         <section>
             <h2>אישורים</h2>
-            <div class="q" style="border:0;padding-top:0">
-                <div class="q-text">אישור צילום: אני מאשר/ת שימוש בתמונות הפירסינג לצורכי פרסום הסטודיו</div>
-                <div class="yn">
-                    <label><input type="radio" name="photoConsent" value="כן" required> כן</label>
-                    <label><input type="radio" name="photoConsent" value="לא"> לא</label>
-                </div>
-            </div>
             <label class="check"><input type="checkbox" name="careAck" required>
                 <span><b>הוראות טיפול:</b> ידוע לי שאקבל הסבר והוראות טיפול כתובות לתקופת ההחלמה, ואני מתחייב/ת לפעול לפיהן.</span></label>
             <label class="check"><input type="checkbox" name="privacyAck" required>
@@ -255,7 +250,7 @@
             <label class="check"><input type="checkbox" name="truthAck" required>
                 <span>אני מצהיר/ה שכל הפרטים שמסרתי נכונים ומלאים.</span></label>
 
-            <div class="field" style="margin-top:12px">חתימת הלקוח/ה <span class="hint">· חתמו עם האצבע בתוך המסגרת</span></div>
+            <div class="field" style="margin-top:12px">חתימת הלקוח/ה <span class="req">*</span> <span class="hint">· חתמו עם האצבע בתוך המסגרת</span></div>
             <div class="sig-box">
                 <canvas class="sig" id="sigClient" aria-label="משטח חתימה של הלקוח/ה"></canvas>
                 <button type="button" class="sig-clear" data-clear="sigClient">ניקוי</button>
@@ -263,7 +258,7 @@
             <div class="err" id="sigClientErr" hidden>חסרה חתימה</div>
 
             <div id="parentSigWrap" hidden>
-                <div class="field" style="margin-top:16px">חתימת ההורה או האפוטרופוס</div>
+                <div class="field" style="margin-top:16px">חתימת ההורה או האפוטרופוס <span class="req">*</span></div>
                 <div class="sig-box">
                     <canvas class="sig" id="sigParent" aria-label="משטח חתימה של ההורה"></canvas>
                     <button type="button" class="sig-clear" data-clear="sigParent">ניקוי</button>
@@ -412,6 +407,14 @@ const questionHtml = ([key, text, noDetails]) => `
 $('questions').innerHTML = QUESTIONS.map(questionHtml).join('');
 $('maleQuestions').innerHTML = MALE_QUESTIONS.map(questionHtml).join('');
 
+// סימון חובה: כוכבית ליד כל שדה, אישור ושאלה שחייבים למלא
+const star = () => Object.assign(document.createElement('span'), { className: 'req', textContent: ' *' });
+form.querySelectorAll('label.field > input[required], label.field > input[data-minor]').forEach((el) => el.before(star()));
+form.querySelectorAll('.check input[required] + span').forEach((el) => el.append(star()));
+form.querySelectorAll('.q .q-text').forEach((el) => el.append(star()));
+// ברגע שמסמנים אישור שסומן כחסר, הסימון האדום יורד
+form.querySelectorAll('.check input[type=checkbox]').forEach((el) => el.addEventListener('change', () => { if (el.checked) el.closest('.check').classList.remove('invalid'); }));
+
 const fill = (id, list) => { $(id).innerHTML = list.map((t) => `<li>${t}</li>`).join(''); };
 fill('risksGeneral', RISKS.general);
 fill('risksComplex', RISKS.complex);
@@ -550,7 +553,6 @@ function validate() {
         else if (ans.value === 'כן' && !noDetails && !form[`q_${key}_details`].value.trim()) mark(form[`q_${key}_details`]);
     });
 
-    if (!form.querySelector('input[name=photoConsent]:checked')) mark(form.querySelector('input[name=photoConsent]').closest('.yn'));
     ['risksAck', 'careAck', 'privacyAck', 'truthAck'].forEach((n) => {
         if (!form[n].checked) mark(form[n].closest('.check'));
     });
@@ -595,7 +597,6 @@ function payload() {
             ...(lv.male ? RISKS.intimateMale : []),
             ...(lv.male ? RISKS.careMale.map((t) => 'הוראת טיפול: ' + t) : []),
         ],
-        photoConsent: form.querySelector('input[name=photoConsent]:checked').value,
         consentText: $('consentText').textContent,
         signature: pads.sigClient.toDataURL(),
         parentSignature: minor ? pads.sigParent.toDataURL() : null,
