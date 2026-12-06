@@ -161,7 +161,8 @@
                     <input type="text" name="idNumber" required inputmode="numeric" maxlength="9" autocomplete="off">
                 </label>
                 <label class="field">תאריך לידה
-                    <input type="date" name="birthDate" required>
+                    <input type="date" name="birthDate" required min="1920-01-01">
+                    <span class="err" id="birthErr" hidden>תאריך הלידה לא נראה נכון. בדקו את השנה.</span>
                 </label>
                 <label class="field">טלפון
                     <input type="tel" name="phone" required inputmode="tel" autocomplete="tel">
@@ -536,6 +537,11 @@ function validate() {
         if (!form[n].value.trim()) mark(form[n]);
     });
     if (form.idNumber.value && !/^\d{5,9}$/.test(form.idNumber.value.trim())) mark(form.idNumber);
+    // תאריך לידה עתידי או גיל מעל 100 הוא כמעט תמיד טעות הקלדה בשנה
+    const a = age();
+    const badBirth = !!form.birthDate.value && (a === null || isNaN(a) || a < 0 || a > 100);
+    $('birthErr').hidden = !badBirth;
+    if (badBirth) mark(form.birthDate);
 
     $('piercingErr').hidden = selected().length > 0;
     if (!selected().length) bad.push($('piercings'));
