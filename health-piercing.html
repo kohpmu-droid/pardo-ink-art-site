@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הצהרת בריאות ופירסינג | PARDO Ink Art</title>
+    <!-- טופס עם מידע רפואי: בלי פיקסל, בלי אנליטיקס, ובלי אינדוקס -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f2ea;
+            --bg-alt: #efe6d8;
+            --card: #ffffff;
+            --ink: #3d2a2e;
+            --wine: #5e2b3a;
+            --wine-deep: #4a2230;
+            --mauve: #b79891;
+            --sand: #e4d4aa;
+            --gold: #c49a5a;
+            --muted: #8a7a72;
+            --danger: #a3312f;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Assistant', sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        h1, h2 { font-family: 'Frank Ruhl Libre', serif; color: var(--wine); margin: 0; }
+        .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+        header { border-bottom: 3px solid var(--gold); padding-bottom: 16px; margin-bottom: 24px; }
+        header a { color: inherit; text-decoration: none; }
+        .brand { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 26px; color: var(--wine); }
+        .brand-sub { font-family: 'Cormorant Garamond', serif; letter-spacing: .25em; font-size: 12px; color: var(--muted); direction: ltr; text-align: right; }
+        h1 { font-size: 28px; margin-top: 12px; }
+        .lead { color: var(--muted); margin: 4px 0 0; }
+        section {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(61, 42, 46, .06);
+        }
+        section[hidden] { display: none; }
+        h2 { font-size: 20px; border-right: 4px solid var(--gold); padding-right: 10px; margin-bottom: 14px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+        @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+        label.field { display: block; font-weight: 600; font-size: 15px; }
+        input[type=text], input[type=tel], input[type=date], textarea {
+            width: 100%;
+            margin-top: 4px;
+            padding: 10px 12px;
+            border: 1px solid #d9cbbb;
+            border-radius: 8px;
+            font: inherit;
+            background: #fffdfa;
+            color: var(--ink);
+        }
+        input:focus, textarea:focus { outline: 2px solid var(--wine); outline-offset: 1px; }
+        textarea { min-height: 70px; resize: vertical; }
+        .hint { font-size: 14px; color: var(--muted); font-weight: 400; }
+        .group-title { font-weight: 700; color: var(--wine); margin: 14px 0 6px; font-size: 15px; }
+        .group-title:first-child { margin-top: 0; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip input { position: absolute; opacity: 0; pointer-events: none; }
+        .chip span {
+            display: inline-block;
+            padding: 7px 14px;
+            border: 1px solid #d9cbbb;
+            border-radius: 999px;
+            cursor: pointer;
+            background: #fffdfa;
+            font-size: 15px;
+        }
+        .chip input:checked + span { background: var(--wine); border-color: var(--wine); color: #fff; }
+        .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .q { padding: 12px 0; border-top: 1px solid var(--bg-alt); }
+        .q:first-of-type { border-top: 0; padding-top: 0; }
+        .q-text { font-weight: 600; }
+        .yn { display: flex; gap: 18px; margin-top: 6px; }
+        .yn label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .yn input, .check input { width: 20px; height: 20px; accent-color: var(--wine); flex-shrink: 0; }
+        .details { margin-top: 8px; }
+        .details[hidden] { display: none; }
+        ul.risks { margin: 0; padding-right: 20px; }
+        ul.risks li { margin-bottom: 6px; }
+        ul.risks li::marker { color: var(--gold); }
+        .risk-sub { font-weight: 700; color: var(--wine); margin: 16px 0 6px; }
+        .check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+        .check input { margin-top: 3px; }
+        .notice { background: #f9f1e4; border: 1px solid var(--sand); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+        .notice.block { background: #fbeaea; border-color: #e5b5b3; color: var(--danger); font-weight: 600; }
+        .sig-box { position: relative; margin-top: 8px; }
+        canvas.sig {
+            width: 100%;
+            height: 180px;
+            border: 1px dashed var(--mauve);
+            border-radius: 10px;
+            background: #fffdfa;
+            touch-action: none;
+            display: block;
+        }
+        .sig-clear {
+            position: absolute; top: 8px; left: 8px;
+            background: none; border: 1px solid #d9cbbb; border-radius: 6px;
+            font: inherit; font-size: 14px; padding: 2px 10px; cursor: pointer; color: var(--muted);
+        }
+        .err { color: var(--danger); font-size: 14px; font-weight: 600; margin-top: 4px; }
+        .invalid { outline: 2px solid var(--danger) !important; outline-offset: 2px; border-radius: 8px; }
+        button.submit {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--wine);
+            color: #fff;
+            font: inherit;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button.submit:hover { background: var(--wine-deep); }
+        button.submit:disabled { opacity: .6; cursor: wait; }
+        .hp { position: absolute; right: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        #done { text-align: center; padding: 40px 20px; }
+        #done h2 { border: 0; padding: 0; font-size: 26px; }
+        footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a href="./"><div class="brand">PARDO INK ART</div>
+        <div class="brand-sub">TATTOO · PIERCING STUDIO</div></a>
+        <h1>הצהרת בריאות והסכמה מדעת · פירסינג</h1>
+        <p class="lead">ממלאים פעם אחת לפני הפירסינג, מהטלפון. זה לוקח כ-5 דקות.</p>
+    </header>
+
+    <form id="form" novalidate>
+        <div class="hp" aria-hidden="true">
+            <label>אל תמלאו שדה זה <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <section>
+            <h2>פרטי הלקוח/ה</h2>
+            <div class="grid">
+                <label class="field">שם מלא
+                    <input type="text" name="fullName" required autocomplete="name">
+                </label>
+                <label class="field">תעודת זהות
+                    <input type="text" name="idNumber" required inputmode="numeric" maxlength="9" autocomplete="off">
+                </label>
+                <label class="field">תאריך לידה
+                    <input type="date" name="birthDate" required>
+                </label>
+                <label class="field">טלפון
+                    <input type="tel" name="phone" required inputmode="tel" autocomplete="tel">
+                </label>
+                <label class="field">תאריך ביצוע הפירסינג
+                    <input type="date" name="procedureDate" required>
+                </label>
+            </div>
+        </section>
+
+        <section>
+            <h2>סוג הפירסינג</h2>
+            <p class="hint" style="margin-top:0">אפשר לסמן יותר מאחד. לא בטוחים איך קוראים לזה? סמנו "אחר" ותארו במילים.</p>
+            <div id="piercings"></div>
+            <label class="field details" id="otherWrap" hidden>תיאור הפירסינג
+                <input type="text" name="piercingOther">
+            </label>
+            <div id="piercingErr" class="err" hidden>יש לבחור לפחות פירסינג אחד</div>
+        </section>
+
+        <section id="minorSection" hidden>
+            <h2>הורה או אפוטרופוס</h2>
+            <div id="minorBlock" class="notice block" hidden>
+                פירסינג אינטימי ופירסינג בפטמות מבוצעים רק מגיל 18. אפשר להסיר את הבחירה הזו ולהמשיך עם שאר הפירסינגים.
+            </div>
+            <p class="notice" id="minorNotice">הלקוח/ה מתחת לגיל 18. הורה או אפוטרופוס צריך למלא את הפרטים כאן ולחתום בסוף הטופס, וגם להגיע לסטודיו ביום הפירסינג.</p>
+            <div class="grid" style="margin-top:12px">
+                <label class="field">שם ההורה
+                    <input type="text" name="parentName" data-minor>
+                </label>
+                <label class="field">תעודת זהות של ההורה
+                    <input type="text" name="parentId" data-minor inputmode="numeric" maxlength="9">
+                </label>
+                <label class="field">טלפון של ההורה
+                    <input type="tel" name="parentPhone" data-minor inputmode="tel">
+                </label>
+            </div>
+        </section>
+
+        <section>
+            <h2>הצהרת בריאות</h2>
+            <p class="hint" style="margin-top:0">אם עניתם "כן", כתבו כמה מילים. זה לא אומר שאי אפשר לבצע את הפירסינג. זה עוזר לנו להתאים את ההליך אליכם.</p>
+            <div id="questions"></div>
+            <div id="maleQuestionsWrap" hidden>
+                <div class="risk-sub">שאלות נוספות לפירסינג אינטימי לגברים</div>
+                <div id="maleQuestions"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>מידע חשוב: ידוע לי כי</h2>
+            <ul class="risks" id="risksGeneral"></ul>
+            <div id="risksComplexWrap" hidden>
+                <div class="risk-sub">פירסינג מורכב (סחוס, אינדסטריאל, דיית', רוק, סנאג, סרפייס, דרמל, פטמות)</div>
+                <ul class="risks" id="risksComplex"></ul>
+            </div>
+            <div id="risksIntimateWrap" hidden>
+                <div class="risk-sub">פירסינג אינטימי לנשים</div>
+                <ul class="risks" id="risksIntimate"></ul>
+            </div>
+            <div id="risksMaleWrap" hidden>
+                <div class="risk-sub">פירסינג אינטימי לגברים</div>
+                <ul class="risks" id="risksMale"></ul>
+                <div class="risk-sub">הוראות טיפול בתקופת ההחלמה</div>
+                <ul class="risks" id="careMale"></ul>
+                <p class="hint">מידע מלא, כולל מקורות: <a href="article-male-genital-piercing.html" target="_blank" rel="noopener" style="color:var(--wine)">המאמר על פירסינג אינטימי לגברים</a></p>
+            </div>
+            <label class="check"><input type="checkbox" name="risksAck" required>
+                <span>קראתי והבנתי את כל המידע שמופיע למעלה.</span></label>
+        </section>
+
+        <section>
+            <h2>אישורים</h2>
+            <div class="q" style="border:0;padding-top:0">
+                <div class="q-text">אישור צילום: אני מאשר/ת שימוש בתמונות הפירסינג לצורכי פרסום הסטודיו</div>
+                <div class="yn">
+                    <label><input type="radio" name="photoConsent" value="כן" required> כן</label>
+                    <label><input type="radio" name="photoConsent" value="לא"> לא</label>
+                </div>
+            </div>
+            <label class="check"><input type="checkbox" name="careAck" required>
+                <span><b>הוראות טיפול:</b> ידוע לי שאקבל הסבר והוראות טיפול כתובות לתקופת ההחלמה, ואני מתחייב/ת לפעול לפיהן.</span></label>
+            <label class="check"><input type="checkbox" name="privacyAck" required>
+                <span><b>פרטיות:</b> אני מסכים/ה שהמידע בטופס יישמר בתיק הלקוח/ה בסטודיו, לצורך הטיפול בלבד. הוא לא יועבר לאף גורם אחר.</span></label>
+        </section>
+
+        <section>
+            <h2>אישור והסכמה</h2>
+            <p id="consentText" style="margin-top:0"></p>
+            <label class="check"><input type="checkbox" name="truthAck" required>
+                <span>אני מצהיר/ה שכל הפרטים שמסרתי נכונים ומלאים.</span></label>
+
+            <div class="field" style="margin-top:12px">חתימת הלקוח/ה <span class="hint">· חתמו עם האצבע בתוך המסגרת</span></div>
+            <div class="sig-box">
+                <canvas class="sig" id="sigClient" aria-label="משטח חתימה של הלקוח/ה"></canvas>
+                <button type="button" class="sig-clear" data-clear="sigClient">ניקוי</button>
+            </div>
+            <div class="err" id="sigClientErr" hidden>חסרה חתימה</div>
+
+            <div id="parentSigWrap" hidden>
+                <div class="field" style="margin-top:16px">חתימת ההורה או האפוטרופוס</div>
+                <div class="sig-box">
+                    <canvas class="sig" id="sigParent" aria-label="משטח חתימה של ההורה"></canvas>
+                    <button type="button" class="sig-clear" data-clear="sigParent">ניקוי</button>
+                </div>
+                <div class="err" id="sigParentErr" hidden>חסרה חתימת הורה</div>
+            </div>
+        </section>
+
+        <div id="formErr" class="notice block" hidden style="margin-bottom:14px"></div>
+        <button type="submit" class="submit" id="submitBtn">שליחת ההצהרה</button>
+    </form>
+
+    <section id="done" hidden>
+        <h2>תודה, ההצהרה התקבלה</h2>
+        <p>נתראה בסטודיו. אם משהו במצב הבריאותי משתנה עד יום הפירסינג, עדכנו אותנו.</p>
+        <p><a href="./" style="color:var(--wine)">חזרה לאתר</a></p>
+    </section>
+
+    <footer>PARDO Ink Art · סטודיו בוטיק לקעקועים ופירסינג · קריית גת</footer>
+</div>
+
+<script>
+// כתובת ה-Web App של Google Apps Script ששומר את ההצהרה בדרייב
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxofzxU96wHgAs0CY12iiAqktN79zYOAF7rGN6D-0JQx2phfoYyChVdxe1u07m9dIkpvQ/exec';
+
+// complex = נספח פירסינגים מורכבים, intimate = טופס אינטימי (מגיל 18 בלבד)
+const PIERCINGS = [
+    { group: 'אוזן', items: [
+        ['תנוך', 'general'], ['תנוך כפול / משולש', 'general'],
+        ['הליקס', 'complex'], ['פורוורד הליקס', 'complex'], ['טראגוס', 'complex'], ['קונץ\'', 'complex'],
+        ['אינדסטריאל', 'complex'], ['דיית\'', 'complex'], ['רוק', 'complex'], ['סנאג', 'complex'] ] },
+    { group: 'פנים', items: [
+        ['נחיר', 'general'], ['ספטום', 'general'], ['גבה', 'general'],
+        ['שפה (לברט / מונרו)', 'general'], ['לשון', 'general'] ] },
+    { group: 'גוף', items: [
+        ['טבור', 'general'], ['סרפייס', 'complex'], ['דרמל', 'complex'], ['פטמות', 'complex', true] ] },
+    { group: 'אינטימי — נשים', items: [
+        ['VCH', 'intimate'], ['HCH', 'intimate'], ['Christina', 'intimate'], ['Triangle', 'intimate'],
+        ['השפתיים הפנימיות', 'intimate'], ['השפתיים החיצוניות', 'intimate'] ] },
+    // סוגי פירסינג אינטימי לגברים. כל מקרה נבחן לגופו בסטודיו; סוג אחר נבחר דרך "אחר".
+    { group: 'אינטימי — גברים', items: [
+        ['Prince Albert (PA)', 'intimate-male'], ['Reverse PA', 'intimate-male'],
+        ['פרנום', 'intimate-male'], ['סולם פרנום', 'intimate-male'] ] },
+    { group: '', items: [['אחר', 'general']] },
+];
+
+const QUESTIONS = [
+    ['pregnant', 'האם את בהיריון או מניקה?'],
+    ['conditions', 'האם יש לך מחלות רקע (למשל סוכרת, מחלת לב, אפילפסיה, מחלה שמשפיעה על מערכת החיסון)?'],
+    ['clotting', 'האם יש לך בעיות בקרישת דם?'],
+    ['skin', 'האם יש לך מחלת עור, פצע, גירוי או זיהום פעיל, בעיקר באזור שבו יבוצע הפירסינג?'],
+    ['meds', 'האם את/ה נוטל/ת תרופות או תוספים שעלולים להשפיע על קרישת הדם או על ההחלמה?'],
+    ['allergies', 'האם יש לך אלרגיה ידועה למתכות, לחומרי חיטוי או לחומרים רפואיים?'],
+];
+
+const RISKS = {
+    general: [
+        'פירסינג הוא הליך פולשני הכולל ניקוב העור או הסחוס.',
+        'במהלך ההליך ולאחריו עלולים להופיע כאב, נפיחות, אדמומיות, שטפי דם או אי־נוחות זמנית.',
+        'קיימים סיכונים כגון זיהום, דימום, צלקות, תגובה אלרגית, דחיית התכשיט או נדידתו.',
+        'משך ההחלמה משתנה בהתאם לאזור הניקוב ולמאפייני הגוף.',
+        'הצלחת ההחלמה תלויה גם בהקפדה על הוראות הטיפול שיינתנו לי.',
+        'אי־שמירה על היגיינה, מגע מיותר באזור או החלפה מוקדמת של התכשיט עלולים לגרום לסיבוכים.',
+        'אין אפשרות להבטיח תוצאה אסתטית או רפואית מסוימת.',
+    ],
+    complex: [
+        'פירסינגים מורכבים מאופיינים לרוב בתקופת החלמה ארוכה יותר.',
+        'קיימת שכיחות גבוהה יותר של נפיחות, רגישות, גירוי, צלקות, דחיית התכשיט או נדידתו.',
+        'החלמה מלאה עשויה להימשך מספר חודשים ואף מעבר לכך.',
+        'לחץ, חיכוך, שינה על האזור, פעילות גופנית מסוימת או שימוש באביזרים צמודים עלולים להאריך את משך ההחלמה.',
+        'במקרים נדירים עלולים להופיע כאב ממושך, שינוי זמני בתחושה או צורך בהסרת התכשיט.',
+        'במקרים מסוימים המבנה האנטומי אינו מתאים לביצוע הפירסינג או לשמירה עליו לאורך זמן.',
+        'ייתכן שלא ניתן יהיה לבצע את הפירסינג גם לאחר בדיקה ראשונית.',
+    ],
+    intimate: [
+        'התאמת הפירסינג תלויה במבנה האנטומי האישי שלי, וייתכן כי לאחר בדיקה מקצועית יוחלט שלא לבצע את הניקוב.',
+        'ההליך כרוך בכאב, דימום, נפיחות ואי־נוחות בדרגות שונות.',
+        'קיימים סיכונים של זיהום, דלקת, צלקות, דחיית התכשיט, נדידתו או החלמה לא תקינה.',
+        'עלולים להופיע כאב ממושך, שינוי זמני או קבוע בתחושה, רגישות מוגברת או מופחתת, או צורך בהסרת התכשיט.',
+        'לא ניתן להבטיח שיפור ברגישות או בהנאה מינית בעקבות ביצוע הפירסינג.',
+        'קיום יחסי מין, חיכוך או לחץ על האזור בתקופת ההחלמה עלולים להוביל לסיבוכים ולעכב את ההחלמה.',
+        'משך ההחלמה משתנה בין מטופלת למטופלת.',
+        'אף שננקטים אמצעי בטיחות וסטריליזציה מחמירים, לא ניתן למנוע לחלוטין סיבוכים.',
+    ],
+    // פירסינג אינטימי לגברים. המקורות: article-male-genital-piercing.html
+    // (Hogan 2010, Meltzer 2005, Lee 2018, Nelius 2011, הנחיות APP).
+    intimateMale: [
+        'כל מקרה נבחן לגופו בסטודיו. התאמת הפירסינג תלויה במבנה האנטומי שלי ובמצב הבריאותי שלי, וייתכן כי לאחר בדיקה מקצועית יוחלט שלא לבצע את הניקוב.',
+        'ההליך כרוך בכאב, נפיחות, שטפי דם ואי־נוחות בדרגות שונות.',
+        'Prince Albert ו-Reverse PA עוברים דרך השופכה (צינור השתן) ויוצרים בה פתח נוסף. דימום חופשי בימים הראשונים אחרי הפירסינג צפוי ונחשב תקין.',
+        'אחרי פירסינג דרך השופכה זרם השתן עלול להשתנות או להתפצל (במחקר דווח על כך אצל כרבע מהגברים), וייתכן שיהיה נוח יותר להטיל שתן בישיבה.',
+        'קיימים סיכונים של זיהום, דלקת בדרכי השתן, רגישות־יתר, גירוי בעור, קרע או תלישה של התכשיט, צלקת או קלואיד, דחיית התכשיט או נדידתו.',
+        'בספרות הרפואית תוארו גם סיבוכים נדירים: פגיעה או היצרות של השופכה, פתח לא תקין בעור (פיסטולה), עורלה שנתקעת מאחורי העטרה (פרפימוזיס) אצל גברים לא נימולים, וזקפה ממושכת. חלקם עלולים לחייב טיפול רפואי.',
+        'התכשיט עלול לקרוע קונדום ולפגוע ביעילותו כאמצעי מניעה וכהגנה מפני מחלות מין. מומלץ קונדום במידה מתאימה או רחבה יותר, ולבדוק שהוא שלם אחרי השימוש.',
+        'התכשיט עלול לגרום כאב, גירוי או פציעה לבן או בת הזוג.',
+        'לא ניתן להבטיח שיפור בתחושה או בהנאה המינית בעקבות הפירסינג.',
+        'משך ההחלמה משתנה מאדם לאדם: ב-PA לרוב כמה שבועות עד חודשיים, ובפרנום כחודשיים־שלושה ולעיתים יותר.',
+        'אף שננקטים אמצעי בטיחות וסטריליזציה מחמירים, לא ניתן למנוע לחלוטין סיבוכים.',
+    ],
+    // הוראות הטיפול לגברים, לפי הנחיות איגוד הפירסרים המקצועיים (APP).
+    careMale: [
+        'שטיפה בתמיסת מלח סטרילית (0.9%) בלבד. לא אלכוהול, לא מי חמצן, לא סבונים חריפים ולא משחות שלא הומלצו לי.',
+        'אחרי הטלת שתן אין צורך בניקוי נוסף של הפירסינג.',
+        'לא לגעת בתכשיט ולא לסובב אותו, אלא בידיים שטופות ורק בזמן הניקוי.',
+        'בכל יחסי מין בתקופת ההחלמה, גם בזוגיות מונוגמית: קונדום, וחומר סיכה מבוסס מים מאריזה חדשה. לא רוק, ולא מגע עם נוזלי גוף של אחרים באזור הפירסינג.',
+        'לחזור ליחסי מין רק כשאני מרגיש מוכן, בעדינות, ולהפסיק אם יש כאב או דימום.',
+        'להימנע מבריכה, ים, ג\'קוזי ואמבטיה בתקופת ההחלמה.',
+        'ללבוש תחתונים נקיים, נוחים ונושמים, שלא לוחצים ולא משפשפים את האזור.',
+        'לא להחליף, לקצר או להסיר את התכשיט בתקופת ההחלמה בלי לבדוק קודם עם הסטודיו.',
+        'לפנות לרופא מיד אם יש חום, אודם או נפיחות שמתפשטים, הפרשה מוגלתית עם ריח, כאב שמחמיר, קושי או כאב חזק במתן שתן, עורלה שנתקעה מאחורי העטרה, או זקפה שלא חולפת.',
+    ],
+};
+
+// שאלות שמופיעות רק כשנבחר פירסינג אינטימי לגברים. noDetails = לא מבקשים פירוט ל"כן".
+const MALE_QUESTIONS = [
+    ['circumcised', 'האם עברת ברית מילה?', true],
+    ['urinary', 'האם יש לך בעיה ידועה בדרכי השתן, בשופכה או באיבר המין (למשל היצרות, דלקות חוזרות, ניתוח קודם)?'],
+    ['sti', 'האם יש לך כרגע זיהום או מחלה המועברת במגע מיני, או תסמינים כמו הפרשה, כאב או פצעים באזור?'],
+];
+
+const CONSENT_BASE = 'אני מאשר/ת כי קיבלתי הסבר מלא על ההליך, על הסיכונים האפשריים ועל הוראות הטיפול, וכי ניתנה לי האפשרות לשאול שאלות ולקבל עליהן מענה.';
+const CONSENT_INTIMATE = ' אני מסכים/ה לבצע את הפירסינג מרצוני החופשי ולאחר שקיבלתי את כל המידע הדרוש לקבלת החלטה מושכלת.';
+
+const form = document.getElementById('form');
+const $ = (id) => document.getElementById(id);
+
+// בניית רשימת הפירסינגים
+$('piercings').innerHTML = PIERCINGS.map((g) =>
+    (g.group ? `<div class="group-title">${g.group}</div>` : '<div style="height:10px"></div>') +
+    '<div class="chips">' + g.items.map(([name, level, adultOnly]) =>
+        `<label class="chip"><input type="checkbox" name="piercing" value="${name}" data-level="${level}"${adultOnly || level.startsWith('intimate') ? ' data-adult' : ''}><span>${name}</span></label>`
+    ).join('') + '</div>'
+).join('');
+
+const questionHtml = ([key, text, noDetails]) => `
+    <div class="q" data-q="${key}">
+        <div class="q-text">${text}</div>
+        <div class="yn">
+            <label><input type="radio" name="q_${key}" value="לא"> לא</label>
+            <label><input type="radio" name="q_${key}" value="כן"> כן</label>
+        </div>
+        ${noDetails ? '' : `<label class="field details" hidden>פירוט
+            <textarea name="q_${key}_details"></textarea>
+        </label>`}
+    </div>`;
+$('questions').innerHTML = QUESTIONS.map(questionHtml).join('');
+$('maleQuestions').innerHTML = MALE_QUESTIONS.map(questionHtml).join('');
+
+const fill = (id, list) => { $(id).innerHTML = list.map((t) => `<li>${t}</li>`).join(''); };
+fill('risksGeneral', RISKS.general);
+fill('risksComplex', RISKS.complex);
+fill('risksIntimate', RISKS.intimate);
+fill('risksMale', RISKS.intimateMale);
+fill('careMale', RISKS.careMale);
+
+// השאלות שחלות כרגע: הכלליות, ושאלות הגברים רק כשנבחר פירסינג אינטימי לגברים.
+function activeQuestions() {
+    return levels().male ? [...QUESTIONS, ...MALE_QUESTIONS] : QUESTIONS;
+}
+
+function selected() {
+    return [...form.querySelectorAll('input[name=piercing]:checked')];
+}
+
+function levels() {
+    const ls = new Set(selected().map((el) => el.dataset.level));
+    return { complex: ls.has('complex'), intimate: ls.has('intimate'), male: ls.has('intimate-male') };
+}
+
+function age() {
+    const v = form.birthDate.value;
+    if (!v) return null;
+    const b = new Date(v), now = new Date();
+    let a = now.getFullYear() - b.getFullYear();
+    if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) a--;
+    return a;
+}
+
+function isMinor() {
+    const a = age();
+    return a !== null && a < 18;
+}
+
+function minorBlocked() {
+    return isMinor() && selected().some((el) => 'adult' in el.dataset);
+}
+
+function refresh() {
+    const lv = levels();
+    $('risksComplexWrap').hidden = !lv.complex;
+    $('risksIntimateWrap').hidden = !lv.intimate;
+    $('risksMaleWrap').hidden = !lv.male;
+    $('maleQuestionsWrap').hidden = !lv.male;
+    $('otherWrap').hidden = !form.querySelector('input[name=piercing][value="אחר"]').checked;
+    $('consentText').textContent = CONSENT_BASE + (lv.intimate || lv.male ? CONSENT_INTIMATE : '');
+    const minor = isMinor();
+    $('minorSection').hidden = !minor;
+    $('parentSigWrap').hidden = !minor;
+    $('minorBlock').hidden = !minorBlocked();
+    form.querySelectorAll('#questions .q, #maleQuestions .q').forEach((q) => {
+        const yes = q.querySelector('input[value="כן"]').checked;
+        const det = q.querySelector('.details');
+        if (det) det.hidden = !yes;
+    });
+    if (!$('parentSigWrap').hidden) pads.sigParent.resize();
+}
+form.addEventListener('change', refresh);
+
+// חתימה באצבע או בעכבר
+function SignaturePad(canvas) {
+    const ctx = canvas.getContext('2d');
+    let drawing = false, dirty = false, last = null;
+    function resize() {
+        const r = canvas.getBoundingClientRect();
+        if (!r.width) return;
+        const data = dirty ? canvas.toDataURL() : null;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = r.width * dpr;
+        canvas.height = r.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#1d1416';
+        if (data) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height);
+            img.src = data;
+        }
+    }
+    const pos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        return [e.clientX - r.left, e.clientY - r.top];
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+        drawing = true; last = pos(e);
+        canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke();
+        last = p; dirty = true;
+    });
+    const end = () => { drawing = false; };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    window.addEventListener('resize', resize);
+    resize();
+    return {
+        resize,
+        isEmpty: () => !dirty,
+        clear: () => { dirty = false; ctx.clearRect(0, 0, canvas.width, canvas.height); },
+        toDataURL: () => canvas.toDataURL('image/png'),
+    };
+}
+const pads = { sigClient: SignaturePad($('sigClient')), sigParent: SignaturePad($('sigParent')) };
+document.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', () => pads[b.dataset.clear].clear()));
+
+function validate() {
+    form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    const bad = [];
+    const mark = (el) => { el.classList.add('invalid'); bad.push(el); };
+
+    ['fullName', 'idNumber', 'birthDate', 'phone', 'procedureDate'].forEach((n) => {
+        if (!form[n].value.trim()) mark(form[n]);
+    });
+    if (form.idNumber.value && !/^\d{5,9}$/.test(form.idNumber.value.trim())) mark(form.idNumber);
+
+    $('piercingErr').hidden = selected().length > 0;
+    if (!selected().length) bad.push($('piercings'));
+    if (!$('otherWrap').hidden && !form.piercingOther.value.trim()) mark(form.piercingOther);
+
+    if (isMinor()) {
+        form.querySelectorAll('[data-minor]').forEach((el) => { if (!el.value.trim()) mark(el); });
+        if (minorBlocked()) bad.push($('minorBlock'));
+    }
+
+    activeQuestions().forEach(([key, , noDetails]) => {
+        const q = form.querySelector(`.q[data-q="${key}"]`);
+        const ans = form.querySelector(`input[name=q_${key}]:checked`);
+        if (!ans) mark(q.querySelector('.yn'));
+        else if (ans.value === 'כן' && !noDetails && !form[`q_${key}_details`].value.trim()) mark(form[`q_${key}_details`]);
+    });
+
+    if (!form.querySelector('input[name=photoConsent]:checked')) mark(form.querySelector('input[name=photoConsent]').closest('.yn'));
+    ['risksAck', 'careAck', 'privacyAck', 'truthAck'].forEach((n) => {
+        if (!form[n].checked) mark(form[n].closest('.check'));
+    });
+
+    $('sigClientErr').hidden = !pads.sigClient.isEmpty();
+    if (pads.sigClient.isEmpty()) bad.push($('sigClient'));
+    const needParent = isMinor();
+    $('sigParentErr').hidden = !(needParent && pads.sigParent.isEmpty());
+    if (needParent && pads.sigParent.isEmpty()) bad.push($('sigParent'));
+
+    return bad;
+}
+
+function payload() {
+    const lv = levels();
+    // שאלה בלי פירוט היא מידע בלבד: התשובה נשלחת עם סימון, כדי ש"כן" לא ייצבע כבעיה רפואית
+    const health = activeQuestions().map(([key, text, noDetails]) => ({
+        question: text,
+        answer: form.querySelector(`input[name=q_${key}]:checked`).value + (noDetails ? ' (מידע)' : ''),
+        details: noDetails ? '' : form[`q_${key}_details`].value.trim(),
+    }));
+    const minor = isMinor();
+    return {
+        fullName: form.fullName.value.trim(),
+        idNumber: form.idNumber.value.trim(),
+        birthDate: form.birthDate.value,
+        age: age(),
+        phone: form.phone.value.trim(),
+        procedureDate: form.procedureDate.value,
+        piercings: selected().map((el) => el.value === 'אחר' ? `אחר: ${form.piercingOther.value.trim()}` : el.value),
+        category: lv.male ? 'אינטימי — גברים' : lv.intimate ? 'אינטימי' : lv.complex ? 'מורכב' : 'כללי',
+        parent: minor ? {
+            name: form.parentName.value.trim(),
+            idNumber: form.parentId.value.trim(),
+            phone: form.parentPhone.value.trim(),
+        } : null,
+        health,
+        risks: [
+            ...RISKS.general,
+            ...(lv.complex ? RISKS.complex : []),
+            ...(lv.intimate ? RISKS.intimate : []),
+            ...(lv.male ? RISKS.intimateMale : []),
+            ...(lv.male ? RISKS.careMale.map((t) => 'הוראת טיפול: ' + t) : []),
+        ],
+        photoConsent: form.querySelector('input[name=photoConsent]:checked').value,
+        consentText: $('consentText').textContent,
+        signature: pads.sigClient.toDataURL(),
+        parentSignature: minor ? pads.sigParent.toDataURL() : null,
+        website: form.website.value,
+        userAgent: navigator.userAgent,
+    };
+}
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('formErr').hidden = true;
+    const bad = validate();
+    if (bad.length) {
+        bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('formErr').textContent = 'חסרים פרטים בטופס. השדות שצריך להשלים מסומנים באדום.';
+        $('formErr').hidden = false;
+        return;
+    }
+    const btn = $('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'שולח…';
+    try {
+        if (!ENDPOINT) throw new Error('no endpoint');
+        // text/plain כדי שהדפדפן לא ישלח בקשת preflight ל-Apps Script
+        const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload()), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'failed');
+        form.hidden = true;
+        $('done').hidden = false;
+        window.scrollTo(0, 0);
+    } catch (err) {
+        $('formErr').textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע. אם זה חוזר, שלחו לנו הודעה בוואטסאפ.';
+        $('formErr').hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'שליחת ההצהרה';
+    }
+});
+
+// ברירת מחדל: היום, או התאריך שמגיע בקישור ?date=2026-11-03
+const qsDate = new URLSearchParams(location.search).get('date');
+form.procedureDate.value = /^\d{4}-\d{2}-\d{2}$/.test(qsDate || '') ? qsDate : new Date().toISOString().slice(0, 10);
+refresh();
+</script>
+</body>
+</html>
