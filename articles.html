@@ -40,6 +40,18 @@
             <div class="divider mx-auto mb-5"></div>
             <p class="text-[var(--muted)] max-w-2xl mx-auto mb-14">מדריכים והסברים מקצועיים בעולם הקעקועים והפירסינג — מהניסיון והידע של כוכבית פרדו, כרמי גת / קריית גת.</p>
 
+            <!-- חיפוש חופשי: מסנן את הכרטיסיות בעמוד לפי כותרת ותיאור. גם articles.html?q=... -->
+            <div class="max-w-xl mx-auto -mt-6 mb-12" role="search">
+                <label for="article-search" class="sr-only">חיפוש במאמרים</label>
+                <div class="relative">
+                    <i class="fas fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-4 text-[var(--mauve)] pointer-events-none" aria-hidden="true"></i>
+                    <input id="article-search" type="search" autocomplete="off" enterkeyhint="search"
+                        placeholder="חיפוש מאמר: הליקס, החלמה, כאב, לייזר…"
+                        class="w-full bg-[var(--card)] border border-[#b79891]/40 rounded-full py-3 pr-11 pl-5 text-right shadow-sm focus:outline-none focus:border-[var(--wine)]">
+                </div>
+                <p id="article-search-status" class="text-sm text-[var(--muted)] mt-3 min-h-[1.25rem]" aria-live="polite"></p>
+            </div>
+
             <div role="button" tabindex="0" onclick="toggleCat('cat-tattoo', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-tattoo', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
                 <img src="images/tattoo-articles.jpg" alt="פרדו אינק ארט — אמנות הקעקוע" loading="lazy" class="w-28 h-28 md:w-40 md:h-40 object-cover rounded-2xl shadow-lg border border-[var(--mauve)]/25 shrink-0">
                 <div class="text-right flex-1">
@@ -929,6 +941,144 @@
             if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
             el.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
+
+        // ---------- חיפוש חופשי במאמרים ----------
+        // כל מילה בחיפוש חייבת להופיע בכותרת, בתיאור או בתגית של הכרטיסייה.
+        // התאמה לפי תת-מחרוזת, כך ש"פירסינג" מוצא גם "הפירסינג" ו"בפירסינג".
+        (function () {
+            var input = document.getElementById('article-search');
+            var status = document.getElementById('article-search-status');
+            if (!input) return;
+
+            // מילים נרדפות: מי שמחפש "אינטימי" צריך למצוא גם "איברי המין".
+            var SYNONYMS = [
+                ['אינטימי', 'איברי המין', 'איבר המין', 'גניטלי', 'genital', 'אינטימית'],
+                ['פטמה', 'פטמות', 'nipple'],
+                ['טבור', 'navel'],
+                ['לשון', 'tongue'],
+                ['נחיר', 'ספטום', 'nostril', 'septum'],
+                ['אוזן', 'אוזניים', 'ear'],
+                ['זיהום', 'דלקת', 'נפיחות', 'מוגלה', 'infection'],
+                ['החלמה', 'מחלים', 'מחלימה', 'healing'],
+                ['כאב', 'כואב', 'pain'],
+                ['הריון', 'הנקה', 'לידה', 'pregnancy'],
+                ['לייזר', 'הסרה', 'laser'],
+                ['תכשיט', 'עגיל', 'jewelry'],
+                ['קורס', 'הדרכה', 'ללמוד', 'course']
+            ];
+
+            function norm(s) {
+                return String(s || '').toLowerCase()
+                    .replace(/[֑-ׇ]/g, '')          // ניקוד וטעמים
+                    .replace(/[״"׳'`]/g, '')                   // גרשיים
+                    .replace(/[ךםןףץ]/g, function (c) {         // אותיות סופיות
+                        return { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c];
+                    })
+                    .replace(/[-–—·,.:;!?()]/g, ' ')
+                    .replace(/\s+/g, ' ').trim();
+            }
+
+            var synGroups = SYNONYMS.map(function (g) { return g.map(norm); });
+
+            // "הפירסינג", "בפטמה", "ולשון" — אותיות שימוש בתחילת המילה.
+            function stems(word) {
+                var out = [word];
+                for (var i = 0; i < 2 && /^[הובלמשכ]/.test(out[out.length - 1]) && out[out.length - 1].length > 3; i++) {
+                    out.push(out[out.length - 1].slice(1));
+                }
+                return out;
+            }
+
+            // מילה בחיפוש שייכת לקבוצה אם היא תחילתה של מילה בקבוצה ("אינטי") או
+            // מילה מהקבוצה עם אותיות שימוש ("לפירסינג"). מתחת ל-3 אותיות — בלי נרדפות.
+            function inGroup(word, s) {
+                if (word.length < 3) return false;
+                return stems(word).some(function (w) { return s.indexOf(w) === 0 || w.indexOf(s) === 0 && s.length >= 3; });
+            }
+
+            // לכל מילה בחיפוש: רשימת החלופות שמספיק שאחת מהן תופיע.
+            function alternatives(word) {
+                var alts = [word];
+                synGroups.forEach(function (g) {
+                    if (g.some(function (s) { return inGroup(word, s); })) {
+                        g.forEach(function (s) { if (alts.indexOf(s) < 0) alts.push(s); });
+                    }
+                });
+                return alts;
+            }
+
+            var cats = Array.prototype.map.call(document.querySelectorAll('[id^="cat-"]'), function (body) {
+                var header = body.previousElementSibling;
+                var cards = Array.prototype.map.call(body.querySelectorAll('.article-card'), function (a) {
+                    return { el: a, text: norm(a.textContent) };
+                });
+                return { body: body, header: header, cards: cards, wasOpen: !body.classList.contains('hidden') };
+            });
+
+            function setOpen(cat, open) {
+                cat.body.classList.toggle('hidden', !open);
+                var chev = cat.header && cat.header.querySelector('[data-chev]');
+                if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+                if (cat.header) cat.header.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            var searching = false;
+
+            function run() {
+                var q = norm(input.value);
+                if (!q) {
+                    if (searching) {
+                        cats.forEach(function (c) {
+                            c.cards.forEach(function (card) { card.el.style.display = ''; });
+                            if (c.header) c.header.style.display = '';
+                            setOpen(c, c.wasOpen);
+                        });
+                    }
+                    searching = false;
+                    status.textContent = '';
+                    return;
+                }
+                if (!searching) {
+                    // זוכרים מה היה פתוח, כדי להחזיר את המצב כשמנקים את החיפוש
+                    cats.forEach(function (c) { c.wasOpen = !c.body.classList.contains('hidden'); });
+                    searching = true;
+                }
+                var words = q.split(' ').filter(function (w) { return w.length > 1 || /[0-9a-z]/.test(w); });
+                var groups = words.map(alternatives);
+                var total = 0;
+                cats.forEach(function (c) {
+                    var n = 0;
+                    c.cards.forEach(function (card) {
+                        var hit = groups.every(function (alts) {
+                            return alts.some(function (a) { return card.text.indexOf(a) >= 0; });
+                        });
+                        card.el.style.display = hit ? '' : 'none';
+                        if (hit) n++;
+                    });
+                    total += n;
+                    if (c.header) c.header.style.display = n ? '' : 'none';
+                    setOpen(c, n > 0);
+                });
+                status.textContent = total
+                    ? (total === 1 ? 'נמצא מאמר אחד' : 'נמצאו ' + total + ' מאמרים')
+                    : 'לא נמצאו מאמרים. נסו מילה אחרת, או שלחו לנו שאלה בוואטסאפ.';
+            }
+
+            var timer;
+            input.addEventListener('input', function () {
+                clearTimeout(timer);
+                timer = setTimeout(run, 120);
+            });
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { input.value = ''; run(); }
+            });
+
+            // קישור ישיר לתוצאות: articles.html?q=פירסינג אינטימי
+            try {
+                var q0 = new URLSearchParams(location.search).get('q');
+                if (q0) { input.value = q0; run(); }
+            } catch (e) {}
+        })();
     </script>
 </body>
 </html>
