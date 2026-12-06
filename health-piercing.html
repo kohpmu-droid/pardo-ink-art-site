@@ -186,7 +186,7 @@
         <section id="minorSection" hidden>
             <h2>הורה או אפוטרופוס</h2>
             <div id="minorBlock" class="notice block" hidden>
-                פירסינג אינטימי ופירסינג בפטמות מבוצעים רק מגיל 18. אפשר להסיר את הבחירה הזו ולהמשיך עם שאר הפירסינגים.
+                <span id="adultOnlyText">פירסינג אינטימי ופירסינג בפטמות מבוצעים</span> רק מגיל 18. אפשר להסיר את הבחירה הזו ולהמשיך עם שאר הפירסינגים.
             </div>
             <p class="notice" id="minorNotice">הלקוח/ה מתחת לגיל 18. הורה או אפוטרופוס צריך למלא את הפרטים כאן ולחתום בסוף הטופס, וגם להגיע לסטודיו ביום הפירסינג.</p>
             <div class="grid" style="margin-top:12px">
@@ -387,7 +387,15 @@ const form = document.getElementById('form');
 const $ = (id) => document.getElementById(id);
 
 // בניית רשימת הפירסינגים
-$('piercings').innerHTML = PIERCINGS.map((g) =>
+// שני קישורים לאותו טופס: הרגיל, שנשלח לכולם וגם לקטינים, לא מציג פירסינג אינטימי בכלל.
+// הקישור עם ?type=intimate נשלח רק ללקוחות שקבעו פירסינג אינטימי, ושם האינטימי מופיע ראשון.
+const INTIMATE_MODE = new URLSearchParams(location.search).get('type') === 'intimate';
+const isIntimateGroup = (g) => g.items.some(([, level]) => level.startsWith('intimate'));
+const SHOWN = INTIMATE_MODE
+    ? [...PIERCINGS.filter(isIntimateGroup), ...PIERCINGS.filter((g) => !isIntimateGroup(g))]
+    : PIERCINGS.filter((g) => !isIntimateGroup(g));
+if (!INTIMATE_MODE) $('adultOnlyText').textContent = 'פירסינג בפטמות מבוצע';
+$('piercings').innerHTML = SHOWN.map((g) =>
     (g.group ? `<div class="group-title">${g.group}</div>` : '<div style="height:10px"></div>') +
     '<div class="chips">' + g.items.map(([name, level, adultOnly]) =>
         `<label class="chip"><input type="checkbox" name="piercing" value="${name}" data-level="${level}"${adultOnly || level.startsWith('intimate') ? ' data-adult' : ''}><span>${name}</span></label>`
