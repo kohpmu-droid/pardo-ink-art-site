@@ -14,7 +14,11 @@ CANON = re.compile(r'<link rel="canonical" href="([^"]+)"')
 def build():
     urls = []
     for p in sorted(ROOT.glob("*.html")):
-        m = CANON.search(p.read_text(encoding="utf-8"))
+        html = p.read_text(encoding="utf-8")
+        # דפים מוסתרים (למשל טפסי הצהרת בריאות) לא נכנסים למפת האתר
+        if 'name="robots" content="noindex' in html:
+            continue
+        m = CANON.search(html)
         url = m.group(1) if m else BASE + p.name
         if p.name == "index.html":
             urls.insert(0, url)
