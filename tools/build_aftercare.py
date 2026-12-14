@@ -121,6 +121,12 @@ def parse(stem):
 def body(a, siblings):
     cat, n = a["cat"], md(a["name"])
     h = ["<p>%s</p>" % md(x) for x in a["intro"]]
+    photo = "images/aftercare/%s.jpg" % a["key"]
+    if (ROOT / photo).exists():
+        h.insert(1, '<figure style="margin:1.5rem auto;max-width:26rem">\n'
+                    '<img src="%s" width="640" height="640" loading="lazy" alt="פירסינג %s, עבודה של כוכבית בפרדו אינק ארט" style="width:100%%;height:auto;border-radius:1rem">\n'
+                    '<figcaption class="text-sm" style="color:var(--muted);text-align:center;margin-top:.5rem">פירסינג %s, מתוך העבודות שלי</figcaption>\n'
+                    '</figure>' % (photo, html.escape(a["name"]), n))
     h.append("<table><tbody>%s</tbody></table>" % "".join(
         '<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, md(a[v])) for k, v in
         (("זמן החלמה", "heal"), ("העגיל הראשון", "jewel"), ("מעבר לעגיל קצר", "down"), ("על מה שומרים במיוחד", "focus"))))
