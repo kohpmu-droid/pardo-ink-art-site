@@ -50,6 +50,9 @@ GEN = """<ol style="list-style:decimal;padding-inline-start:1.4rem">
 </ol>
 <p>לא מסובבים את התכשיט. לא משתמשים בסבון מבושם, במגבונים, בתרסיסים אינטימיים, באלכוהול או במשחות. אין צורך בניקוי נוסף אחרי כל השתנה.</p>"""
 
+# כיתוב לתמונה שיש בה כמה עגילים
+CAPTIONS = {"forward-helix": "הפורוורד הליקס הוא העגיל שליד קו השיער"}
+
 CLEAN = {"skin": SKIN_STEPS, "cart": SKIN_STEPS, "oral-in": ORAL_IN, "oral-out": ORAL_OUT, "gen-f": GEN, "gen-m": GEN}
 
 WATER = "<li><strong>מים:</strong> מקלחת כן. ים, בריכה, ג'קוזי ואמבטיה לא, עד שההחלמה מתקדמת ואישרנו את זה בביקורת.</li>"
@@ -125,8 +128,8 @@ def body(a, siblings):
     if (ROOT / photo).exists():
         h.insert(1, '<figure style="margin:1.5rem auto;max-width:26rem">\n'
                     '<img src="%s" width="640" height="640" loading="lazy" alt="פירסינג %s, עבודה של כוכבית בפרדו אינק ארט" style="width:100%%;height:auto;border-radius:1rem">\n'
-                    '<figcaption class="text-sm" style="color:var(--muted);text-align:center;margin-top:.5rem">פירסינג %s, מתוך העבודות שלי</figcaption>\n'
-                    '</figure>' % (photo, html.escape(a["name"]), n))
+                    '<figcaption class="text-sm" style="color:var(--muted);text-align:center;margin-top:.5rem">%s, מתוך העבודות שלי</figcaption>\n'
+                    '</figure>' % (photo, html.escape(a["name"]), CAPTIONS.get(a["key"], "פירסינג " + n)))
     h.append("<table><tbody>%s</tbody></table>" % "".join(
         '<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, md(a[v])) for k, v in
         (("זמן החלמה", "heal"), ("העגיל הראשון", "jewel"), ("מעבר לעגיל קצר", "down"), ("על מה שומרים במיוחד", "focus"))))
