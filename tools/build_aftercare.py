@@ -97,7 +97,10 @@ def ul(items, extra=""):
 
 def parse(stem):
     arts = []
-    for chunk in (ROOT / "content/aftercare" / (stem + ".txt")).read_text(encoding="utf-8").split("@@ ")[1:]:
+    path = ROOT / "content/aftercare" / (stem + ".txt")
+    if not path.exists():
+        return arts
+    for chunk in path.read_text(encoding="utf-8").split("@@ ")[1:]:
         lines = [l.strip() for l in chunk.strip().splitlines() if l.strip()]
         f = [x.strip() for x in lines[0].split("|")]
         if len(f) != 7:
@@ -118,6 +121,12 @@ def parse(stem):
 def body(a, siblings):
     cat, n = a["cat"], md(a["name"])
     h = ["<p>%s</p>" % md(x) for x in a["intro"]]
+    photo = "images/aftercare/%s.jpg" % a["key"]
+    if (ROOT / photo).exists():
+        h.insert(1, '<figure style="margin:1.5rem auto;max-width:26rem">\n'
+                    '<img src="%s" width="640" height="640" loading="lazy" alt="פירסינג %s, עבודה של כוכבית בפרדו אינק ארט" style="width:100%%;height:auto;border-radius:1rem">\n'
+                    '<figcaption class="text-sm" style="color:var(--muted);text-align:center;margin-top:.5rem">פירסינג %s, מתוך העבודות שלי</figcaption>\n'
+                    '</figure>' % (photo, html.escape(a["name"]), n))
     h.append("<table><tbody>%s</tbody></table>" % "".join(
         '<tr><th scope="row">%s</th><td>%s</td></tr>' % (k, md(a[v])) for k, v in
         (("זמן החלמה", "heal"), ("העגיל הראשון", "jewel"), ("מעבר לעגיל קצר", "down"), ("על מה שומרים במיוחד", "focus"))))
@@ -169,6 +178,7 @@ def swap(path, start, end, block, anchor, before=True):
 
 def main():
     groups = [(label, parse(stem)) for stem, label in GROUPS]
+    groups = [(label, g) for label, g in groups if g]
     every = [a for _, g in groups for a in g]
     for a in every:
         desc = "איך מטפלים בפירסינג %s: ניקוי יומי, שינה ושגרה, מה תקין, מה יכול להשתבש ומתי מחליפים עגיל." % a["name"]
