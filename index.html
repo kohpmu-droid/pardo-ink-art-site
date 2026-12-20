@@ -65,8 +65,21 @@
             overflow-y: auto;
             overscroll-behavior: contain;
             -webkit-overflow-scrolling: touch;
-            padding-bottom: 5rem; /* שהפריט האחרון לא יוסתר מתחת לכפתור הנגישות */
+            padding-bottom: 1rem;
         }
+        /* תפריט הטלפון: שורות קצרות, והפירוט נפתח רק בלחיצה (קבוצה אחת בכל פעם) */
+        #mobile-menu .menu-row, #mobile-menu summary {
+            display: flex; align-items: center; justify-content: space-between;
+            min-height: 48px; padding: .5rem; font-weight: 500; cursor: pointer; list-style: none;
+            border-bottom: 1px solid rgba(183,152,145,.25);
+        }
+        #mobile-menu summary::-webkit-details-marker { display: none; }
+        #mobile-menu summary svg { color: var(--wine); transition: transform .25s ease; }
+        #mobile-menu details[open] summary { color: var(--wine); font-weight: 600; }
+        #mobile-menu details[open] summary svg { transform: rotate(180deg); }
+        .menu-sub { background: rgba(239,230,216,.6); border-radius: 0 0 .75rem .75rem; padding: .25rem 0; }
+        .menu-sub a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .4rem 1.25rem; }
+        .menu-sub small { color: #6b5a5d; font-size: .8rem; }
         body.menu-open { overflow: hidden; }
 
         .btn-wine {
@@ -278,11 +291,9 @@
                     </div>
                 </a>
                 <div class="hidden md:block">
-                    <div class="flex items-baseline gap-8">
-                        <a href="#home" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">בית</a>
+                    <div class="flex items-baseline gap-4 lg:gap-8">
                         <a href="#about" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">הסיפור שלי</a>
-                        <a href="#specialties" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">התמחויות</a>
-                        <a href="#services" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">שירותים</a>
+                        <a href="#specialties" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">שירותים</a>
                         <div class="relative group">
                             <button type="button" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false">
                                 גלריה <i class="fas fa-chevron-down text-[0.65rem]"></i>
@@ -321,37 +332,61 @@
                                 </div>
                             </div>
                         </div>
-                        <a href="articles.html" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">מאמרים</a>
-                        <a href="blog.html" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition">בלוג</a>
+                        <div class="relative group">
+                            <button type="button" class="nav-link text-sm font-medium hover:text-[var(--wine)] transition inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false">
+                                מאמרים וסרטונים <i class="fas fa-chevron-down text-[0.65rem]"></i>
+                            </button>
+                            <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block">
+                                <div class="bg-[#f7f2ea] border border-[#b79891]/30 rounded-xl shadow-lg py-2 min-w-[15rem]">
+                                    <a href="articles.html" class="block px-4 py-2 text-sm hover:bg-[#b79891]/15 hover:text-[var(--wine)] transition">מאמרים<span class="block text-xs text-[#6b5a5d]">מדריכים לקריאה: כאב, החלמה, בחירה</span></a>
+                                    <a href="blog.html" class="block px-4 py-2 text-sm hover:bg-[#b79891]/15 hover:text-[var(--wine)] transition">הבלוג<span class="block text-xs text-[#6b5a5d]">סרטונים ורגעים מהסטודיו</span></a>
+                                </div>
+                            </div>
+                        </div>
                         <a href="#contact" class="btn-wine px-5 py-2 rounded-full text-sm font-semibold">לוואטסאפ שלי</a>
                     </div>
                 </div>
-                <button id="mobile-menu-button" class="md:hidden text-[var(--wine)] p-2" aria-label="תפריט" aria-controls="mobile-menu" aria-expanded="false"><i class="fas fa-bars text-xl"></i></button>
+                <button id="mobile-menu-button" class="md:hidden text-[var(--wine)] w-11 h-11 flex items-center justify-center" aria-label="תפריט" aria-controls="mobile-menu" aria-expanded="false"><i class="fas fa-bars text-xl"></i></button>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-[#f7f2ea] border-t border-[#b79891]/25">
-            <div class="px-4 py-3 space-y-1 text-right">
-                <a href="#home" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">בית</a>
-                <a href="#about" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">הסיפור שלי</a>
-                <a href="#specialties" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">התמחויות</a>
-                <a href="#services" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">שירותים</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">גלריה</p>
-                <a href="gallery.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· קעקועים</a>
-                <a href="piercing.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג</a>
-                <a href="pmu.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· איפור קבוע</a>
-                <a href="laser.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· הסרה בלייזר</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">מחירון</p>
-                <a href="piercing-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג</a>
-                <a href="tattoo-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· קעקועים קטנים</a>
-                <a href="laser-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· הסרה וטיפולי פנים</a>
-                <a href="services-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· שירותים נוספים</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">קורסים</p>
-                <a href="course-tattoo.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פיין ליין והצללות עדינות</a>
-                <a href="course-piercing.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג מקצועי</a>
-                <a href="course-procreate.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פרוקריאט לקעקועים</a>
-                <a href="articles.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">מאמרים</a>
-                <a href="blog.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">בלוג</a>
-                <a href="#contact" class="block px-2 py-2 text-base font-semibold accent-wine">צרי קשר</a>
+            <div class="px-4 py-3 text-right">
+                <a href="#about" class="menu-row">הסיפור שלי</a>
+                <a href="#specialties" class="menu-row">שירותים</a>
+                <details name="main-menu">
+                    <summary>גלריה <i class="fas fa-chevron-down text-xs"></i></summary>
+                    <div class="menu-sub">
+                        <a href="gallery.html">קעקועים</a>
+                        <a href="piercing.html">פירסינג</a>
+                        <a href="pmu.html">איפור קבוע</a>
+                        <a href="laser.html">הסרה בלייזר</a>
+                    </div>
+                </details>
+                <details name="main-menu">
+                    <summary>מחירון <i class="fas fa-chevron-down text-xs"></i></summary>
+                    <div class="menu-sub">
+                        <a href="piercing-prices.html">פירסינג</a>
+                        <a href="tattoo-prices.html">קעקועים קטנים</a>
+                        <a href="laser-prices.html">הסרה וטיפולי פנים</a>
+                        <a href="services-prices.html">שירותים נוספים</a>
+                    </div>
+                </details>
+                <details name="main-menu">
+                    <summary>קורסים <i class="fas fa-chevron-down text-xs"></i></summary>
+                    <div class="menu-sub">
+                        <a href="course-tattoo.html">פיין ליין והצללות עדינות</a>
+                        <a href="course-piercing.html">פירסינג מקצועי</a>
+                        <a href="course-procreate.html">פרוקריאט לקעקועים</a>
+                    </div>
+                </details>
+                <details name="main-menu">
+                    <summary>מאמרים וסרטונים <i class="fas fa-chevron-down text-xs"></i></summary>
+                    <div class="menu-sub">
+                        <a href="articles.html">מאמרים<small>מדריכים לקריאה: כאב, החלמה, בחירה</small></a>
+                        <a href="blog.html">הבלוג<small>סרטונים ורגעים מהסטודיו</small></a>
+                    </div>
+                </details>
+                <a href="#contact" class="btn-wine block text-center rounded-full py-3 mt-4 text-base font-semibold">צרי קשר</a>
             </div>
         </div>
     </nav>
@@ -372,7 +407,7 @@
     </section>
 
     <!-- About -->
-    <section id="about" class="py-14 md:py-24 bg-cream-alt">
+    <section id="about" class="py-14 md:py-24 bg-cream-alt overflow-hidden">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
                 <div class="relative order-2 lg:order-1">
@@ -597,7 +632,7 @@
                 <a href="pmu.html" class="text-[#e6cfc7] underline hover:text-white">גלריית איפור קבוע</a>
                 <a href="laser.html" class="text-[#e6cfc7] underline hover:text-white">גלריית לייזר</a>
                 <a href="articles.html" class="text-[#e6cfc7] underline hover:text-white">מאמרים</a>
-                <a href="blog.html" class="text-[#e6cfc7] underline hover:text-white">בלוג</a>
+                <a href="blog.html" class="text-[#e6cfc7] underline hover:text-white">הבלוג (סרטונים)</a>
                 <a href="accessibility.html" class="text-[#e6cfc7] underline hover:text-white">הצהרת נגישות</a>
                 <a href="privacy.html" class="text-[#e6cfc7] underline hover:text-white">מדיניות פרטיות</a>
                 <a href="terms.html" class="text-[#e6cfc7] underline hover:text-white">תקנון האתר</a>
@@ -617,6 +652,7 @@
             menu.classList.toggle('hidden', !open);
             document.body.classList.toggle('menu-open', open);
             btn.setAttribute('aria-expanded', open);
+            if (!open) menu.querySelectorAll('details').forEach(d => { d.open = false; });
         };
         btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));

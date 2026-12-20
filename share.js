@@ -47,7 +47,9 @@
     + '<button type="button" id="share-copy">העתקת קישור</button>';
 
   document.body.appendChild(panel);
-  document.body.appendChild(btn);
+  // בטלפון הכפתור עובר לשורת הכותרת (ההסבר ב-a11y.js, שנטען לפני הקובץ הזה)
+  if (window.pardoDock) window.pardoDock(btn, panel);
+  else document.body.appendChild(btn);
 
   function setOpen(open) {
     panel.classList.toggle('open', open);
