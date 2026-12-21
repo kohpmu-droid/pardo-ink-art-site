@@ -7,9 +7,10 @@
     --wine: #5e2b3a;
     --wine-deep: #4a2230;
     --mauve: #b79891;
+    --mauve-text: #80584f; /* הגוון הכהה של mauve, לטקסט: עומד ביחס 4.5:1 */
     --sand: #e4d4aa;
     --gold: #c49a5a;
-    --muted: #8a7a72;
+    --muted: #6e5f58;
     --danger: #a3312f;
 }
 * { box-sizing: border-box; }

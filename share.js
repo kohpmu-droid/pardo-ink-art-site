@@ -18,7 +18,7 @@
     + 'background:#fff;color:#3d2a2e;border:1px solid #b79891;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);'
     + 'padding:14px;font-family:Assistant,sans-serif;display:none;}'
     + '#share-panel.open{display:grid;gap:8px;}'
-    + '#share-panel h3{font-family:"Frank Ruhl Libre",serif;color:#5e2b3a;font-size:1.1rem;margin:0 0 4px;text-align:center;}'
+    + '#share-panel h2{font-family:"Frank Ruhl Libre",serif;color:#5e2b3a;font-size:1.1rem;margin:0 0 4px;text-align:center;}'
     + '#share-panel a,#share-panel button{display:block;background:#f7f2ea;border:1px solid #d9c7bf;border-radius:9px;padding:10px 8px;'
     + 'cursor:pointer;font-size:.95rem;color:#3d2a2e;font-family:inherit;text-align:center;text-decoration:none;}'
     + '#share-panel a:hover,#share-panel button:hover{border-color:#5e2b3a;}';
@@ -41,7 +41,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'שיתוף הדף');
   var enc = encodeURIComponent;
-  panel.innerHTML = '<h3>שיתוף הדף</h3>'
+  panel.innerHTML = '<h2>שיתוף הדף</h2>'
     + '<a href="https://wa.me/?text=' + enc(title + '\n' + url) + '" target="_blank" rel="noopener">וואטסאפ</a>'
     + '<a href="https://www.facebook.com/sharer/sharer.php?u=' + enc(url) + '" target="_blank" rel="noopener">פייסבוק</a>'
     + '<button type="button" id="share-copy">העתקת קישור</button>';
@@ -66,11 +66,15 @@
     if (!panel.contains(e.target) && !btn.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key !== 'Escape' || !panel.classList.contains('open')) return;
+    var inside = panel.contains(document.activeElement);
+    setOpen(false);
+    if (inside) btn.focus();
   });
 
   var copyBtn = panel.querySelector('#share-copy');
   function copied() {
+    copyBtn.setAttribute('aria-live', 'polite');
     copyBtn.textContent = 'הקישור הועתק ✓';
     setTimeout(function () { copyBtn.textContent = 'העתקת קישור'; }, 2000);
   }

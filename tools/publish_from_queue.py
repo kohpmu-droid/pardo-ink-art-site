@@ -140,7 +140,7 @@ def add_card(ah, field, slug, title, short):
     latin = "PIERCING" if field == "פירסינג" else "TATTOO"
     card = (
         '                <a href="%s" class="article-card">\n'
-        '                    <span class="latin text-xs text-[var(--mauve)]">%s</span>\n'
+        '                    <span class="latin text-xs text-[var(--mauve-text)]">%s</span>\n'
         '                    <h3 class="text-xl font-bold accent-wine mb-2">%s</h3>\n'
         '                    <p class="text-[var(--muted)] leading-relaxed">%s</p>\n'
         '                    <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>\n'

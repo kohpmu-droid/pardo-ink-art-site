@@ -33,8 +33,9 @@
             --wine: #5e2b3a;      /* bordeaux (brand logo) */
             --wine-deep: #4a2230;
             --mauve: #b79891;     /* dusty rose / taupe */
+            --mauve-text: #80584f; /* הגוון הכהה של mauve, לטקסט: עומד ביחס 4.5:1 */
             --sand: #e4d4aa;      /* warm gold-beige */
-            --muted: #8a7a72;
+            --muted: #6e5f58;
         }
         html { scroll-behavior: smooth; }
         body {
@@ -46,7 +47,7 @@
         h1, h2, h3, .brand-serif { font-family: 'Frank Ruhl Libre', serif; }
         .latin { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.08em; }
         .accent-wine { color: var(--wine); }
-        .accent-mauve { color: var(--mauve); }
+        .accent-mauve { color: var(--mauve-text); }
         .bg-wine { background-color: var(--wine); }
         .bg-cream-alt { background-color: var(--bg-alt); }
         .divider { width: 64px; height: 2px; background: var(--wine); }
@@ -94,10 +95,10 @@
 
         input, textarea, select {
             background-color: #fff !important;
-            border: 1px solid rgba(183,152,145,0.55) !important;
+            border: 1px solid #9a7a72 !important;
             color: var(--ink) !important;
         }
-        input::placeholder, textarea::placeholder { color: #b3a49b !important; }
+        input::placeholder, textarea::placeholder { color: #6e5f58 !important; }
         input:focus, textarea:focus, select:focus {
             border-color: var(--wine) !important; outline: none;
             box-shadow: 0 0 0 2px rgba(94,43,58,0.15);
@@ -128,12 +129,21 @@
         .spec-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .6s ease, transform .8s ease; }
         .spec-card:hover .spec-img img { filter: grayscale(0); transform: scale(1.04); }
         .spec-body { padding: 1.4rem 1.5rem 1.6rem; }
-        .spec-num { display: block; color: var(--mauve); font-size: .95rem; margin-bottom: .25rem; }
+        .spec-num { display: block; color: var(--mauve-text); font-size: .95rem; margin-bottom: .25rem; }
         .spec-body h3 { font-size: 1.6rem; font-weight: 700; color: var(--wine); margin-bottom: .45rem; }
         .spec-body p { font-size: .98rem; color: #6b5a5d; line-height: 1.6; min-height: 3.2em; }
         .spec-link { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid rgba(94,43,58,0.12); width: 100%; font-weight: 600; color: var(--wine); font-size: .95rem; }
         .spec-link i { font-size: .8rem; transition: transform .3s ease; }
         .spec-card:hover .spec-link i { transform: translateX(-4px); }
+        /* ---------- נגישות ---------- */
+        input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--wine) !important; outline-offset: 2px; }
+        footer a:focus-visible { outline-color: #fff; }
+        footer a { display: inline-block; min-height: 24px; min-width: 24px; line-height: 24px; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+        *:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
     </style>
     <script type="application/ld+json">
     {
@@ -335,17 +345,17 @@
                 <a href="#about" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">הסיפור שלי</a>
                 <a href="#specialties" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">התמחויות</a>
                 <a href="#services" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]">שירותים</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">גלריה</p>
+                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="color:var(--muted);pointer-events:none">גלריה</p>
                 <a href="gallery.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· קעקועים</a>
                 <a href="piercing.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג</a>
                 <a href="pmu.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· איפור קבוע</a>
                 <a href="laser.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· הסרה בלייזר</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">מחירון</p>
+                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="color:var(--muted);pointer-events:none">מחירון</p>
                 <a href="piercing-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג</a>
                 <a href="tattoo-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· קעקועים קטנים</a>
                 <a href="laser-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· הסרה וטיפולי פנים</a>
                 <a href="services-prices.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· שירותים נוספים</a>
-                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="opacity:.6;pointer-events:none">קורסים</p>
+                <p class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="color:var(--muted);pointer-events:none">קורסים</p>
                 <a href="course-tattoo.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פיין ליין והצללות עדינות</a>
                 <a href="course-piercing.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פירסינג מקצועי</a>
                 <a href="course-procreate.html" class="block px-2 py-2 text-base font-medium hover:text-[var(--wine)]" style="padding-right:1.25rem">· פרוקריאט לקעקועים</a>
@@ -356,11 +366,13 @@
         </div>
     </nav>
 
+    <main>
+
     <!-- Hero -->
     <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center px-4 pt-24 pb-16">
         <div class="max-w-3xl mx-auto flex flex-col items-center">
             <img src="logo.svg" alt="Pardo Ink Art Logo" class="w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 object-contain logo-float mb-6 md:mb-8">
-            <p class="latin text-sm md:text-base tracking-[0.25em] text-[var(--mauve)] mb-4 uppercase">Pardo Ink Art</p>
+            <p class="latin text-sm md:text-base tracking-[0.25em] text-[var(--mauve-text)] mb-4 uppercase">Pardo Ink Art</p>
             <h1 class="text-4xl md:text-6xl font-bold accent-wine mb-5">פרדו אינק ארט</h1>
             <p class="text-lg md:text-2xl text-[var(--ink)] mb-3 font-medium">קליניקה וסטודיו בוטיק לקעקועים ופירסינג בכרמי גת</p>
             <p class="text-base md:text-lg text-[var(--muted)] mb-10">דיוק הנדסי &nbsp;·&nbsp; יד אומנותית &nbsp;·&nbsp; הבנה עמוקה של העור</p>
@@ -456,11 +468,11 @@
             <div class="mt-14 text-center">
                 <p class="accent-mauve text-sm font-semibold tracking-widest mb-4 uppercase">עקבו אחריי</p>
                 <div class="flex justify-center items-center gap-6 text-3xl accent-wine">
-                    <a href="https://www.instagram.com/kohavitpmu" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-[var(--mauve)] transition"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=100090161850151" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-[var(--mauve)] transition"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@pardo_ink_art_tattoo" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-[var(--mauve)] transition"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://www.youtube.com/@Pardoinkart" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-[var(--mauve)] transition"><i class="fab fa-youtube"></i></a>
-                    <a href="https://wa.me/972552845920" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-[var(--mauve)] transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/kohavitpmu" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-[var(--mauve-text)] transition"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=100090161850151" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-[var(--mauve-text)] transition"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@pardo_ink_art_tattoo" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-[var(--mauve-text)] transition"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@Pardoinkart" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-[var(--mauve-text)] transition"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/972552845920" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-[var(--mauve-text)] transition"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
         </div>
@@ -554,15 +566,23 @@
         <div class="max-w-3xl mx-auto px-4">
             <div class="card p-8 md:p-12 rounded-2xl">
                 <div class="text-center mb-9">
-                    <p class="latin text-sm tracking-[0.2em] text-[var(--mauve)] mb-2">Let's create something meaningful</p>
+                    <p class="latin text-sm tracking-[0.2em] text-[var(--mauve-text)] mb-2">Let's create something meaningful</p>
                     <h2 class="text-3xl font-bold accent-wine mb-2">✨ זה הזמן לקחת את הצעד הבא ✨</h2>
                     <p class="text-[var(--muted)]">מלאי פרטים ונדבר בוואטסאפ</p>
                 </div>
                 <form id="contact-form" class="space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <input id="cf-name" type="text" placeholder="שם מלא" class="w-full px-4 py-4 rounded-lg text-right" required>
-                        <input id="cf-phone" type="tel" placeholder="טלפון" class="w-full px-4 py-4 rounded-lg text-right" required>
+                        <div>
+                            <label for="cf-name" class="block text-right font-semibold mb-2">שם מלא <span aria-hidden="true">*</span></label>
+                            <input id="cf-name" type="text" class="w-full px-4 py-4 rounded-lg text-right" autocomplete="name" required>
+                        </div>
+                        <div>
+                            <label for="cf-phone" class="block text-right font-semibold mb-2">טלפון <span aria-hidden="true">*</span></label>
+                            <input id="cf-phone" type="tel" class="w-full px-4 py-4 rounded-lg text-right" autocomplete="tel" required>
+                        </div>
                     </div>
+                    <div>
+                    <label for="cf-service" class="block text-right font-semibold mb-2">במה מתעניינים?</label>
                     <select id="cf-service" class="w-full px-4 py-4 rounded-lg text-right">
                         <option>פירסינג</option>
                         <option>קעקוע בהתאמה אישית</option>
@@ -570,13 +590,18 @@
                         <option>הסרת קעקועים בלייזר</option>
                         <option>הדרכות וקורס קעקועים</option>
                     </select>
+                    </div>
+                    <div>
+                    <label for="cf-message" class="block text-right font-semibold mb-2">פרטים נוספים</label>
                     <textarea id="cf-message" rows="4" placeholder="ספרי לי קצת על מה שאת מחפשת..." class="w-full px-4 py-4 rounded-lg text-right"></textarea>
+                    </div>
                     <button type="submit" class="btn-wine w-full py-5 rounded-lg font-bold text-lg flex items-center justify-center gap-3"><i class="fab fa-whatsapp text-2xl"></i> יאללה כוכבית, תחזרי אליי 🖤</button>
                     <p class="text-center text-[var(--muted)] text-xs">הפנייה תיפתח בוואטסאפ עם הפרטים מוכנים לשליחה.</p>
                 </form>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="bg-wine py-14 text-center text-[#f3e7e0]">
@@ -621,6 +646,28 @@
         btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
         window.addEventListener('resize', () => { if (window.innerWidth >= 768) setMenu(false); });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); btn.focus(); }
+        });
+
+        // תפריטי משנה: מדווחים לקורא מסך אם פתוחים, ונסגרים ב-Escape
+        document.querySelectorAll('nav .group').forEach(group => {
+            const trigger = group.querySelector('button');
+            const panel = trigger.nextElementSibling;
+            const sync = () => trigger.setAttribute('aria-expanded', getComputedStyle(panel).display !== 'none');
+            ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(ev => group.addEventListener(ev, () => setTimeout(sync, 0)));
+            const reopen = () => { panel.style.display = ''; setTimeout(sync, 0); };
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape' || getComputedStyle(panel).display === 'none') return;
+                if (group.contains(document.activeElement)) trigger.focus();
+                panel.style.display = 'none';
+                sync();
+            });
+            group.addEventListener('mouseleave', reopen);
+            group.addEventListener('focusout', e => { if (!group.contains(e.relatedTarget)) reopen(); });
+            trigger.addEventListener('click', reopen);
+        });
 
         // Contact form -> WhatsApp
         const WHATSAPP_NUMBER = '972552845920';

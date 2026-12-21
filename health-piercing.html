@@ -20,9 +20,10 @@
             --wine: #5e2b3a;
             --wine-deep: #4a2230;
             --mauve: #b79891;
+            --mauve-text: #80584f; /* הגוון הכהה של mauve, לטקסט: עומד ביחס 4.5:1 */
             --sand: #e4d4aa;
             --gold: #c49a5a;
-            --muted: #8a7a72;
+            --muted: #6e5f58;
             --danger: #a3312f;
         }
         * { box-sizing: border-box; }
@@ -138,7 +139,7 @@
     </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
     <header>
         <a href="./"><div class="brand">PARDO INK ART</div>
         <div class="brand-sub">TATTOO · PIERCING STUDIO</div></a>
@@ -405,8 +406,8 @@ $('piercings').innerHTML = SHOWN.map((g) =>
 
 const questionHtml = ([key, text, noDetails]) => `
     <div class="q" data-q="${key}">
-        <div class="q-text">${text}</div>
-        <div class="yn">
+        <div class="q-text" id="qt_${key}">${text}</div>
+        <div class="yn" role="radiogroup" aria-labelledby="qt_${key}">
             <label><input type="radio" name="q_${key}" value="לא"> לא</label>
             <label><input type="radio" name="q_${key}" value="כן"> כן</label>
         </div>
@@ -655,5 +656,6 @@ const qsDate = new URLSearchParams(location.search).get('date');
 form.procedureDate.value = /^\d{4}-\d{2}-\d{2}$/.test(qsDate || '') ? qsDate : new Date().toISOString().slice(0, 10);
 refresh();
 </script>
+<script src="a11y.js" defer></script>
 </body>
 </html>

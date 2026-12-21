@@ -6,8 +6,9 @@
     --wine: #5e2b3a;      /* bordeaux (brand logo) */
     --wine-deep: #4a2230;
     --mauve: #b79891;     /* dusty rose / taupe */
+    --mauve-text: #80584f; /* הגוון הכהה של mauve, לטקסט: עומד ביחס 4.5:1 */
     --sand: #e4d4aa;      /* warm gold-beige */
-    --muted: #8a7a72;
+    --muted: #6e5f58;
 }
 html { scroll-behavior: smooth; font-size: 100%; }
 body {
@@ -19,7 +20,7 @@ body {
 h1, h2, h3, .brand-serif { font-family: 'Frank Ruhl Libre', serif; }
 .latin { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.08em; }
 .accent-wine { color: var(--wine); }
-.accent-mauve { color: var(--mauve); }
+.accent-mauve { color: var(--mauve-text); }
 .bg-wine { background-color: var(--wine); }
 .bg-cream-alt { background-color: var(--bg-alt); }
 .divider { width: 64px; height: 2px; background: var(--wine); }
@@ -52,10 +53,10 @@ h1, h2, h3, .brand-serif { font-family: 'Frank Ruhl Libre', serif; }
 
 input, textarea, select {
     background-color: #fff !important;
-    border: 1px solid rgba(183,152,145,0.55) !important;
+    border: 1px solid #9a7a72 !important;
     color: var(--ink) !important;
 }
-input::placeholder, textarea::placeholder { color: #b3a49b !important; }
+input::placeholder, textarea::placeholder { color: #6e5f58 !important; }
 input:focus, textarea:focus, select:focus {
     border-color: var(--wine) !important; outline: none;
     box-shadow: 0 0 0 2px rgba(94,43,58,0.15);
@@ -95,7 +96,7 @@ input:focus, textarea:focus, select:focus {
     padding: 1rem 1.4rem; margin: 1.4rem 0; border-radius: 0 10px 10px 0;
     font-size: 1.12rem; color: var(--wine-deep);
 }
-.content .eyebrow { color: var(--mauve); font-weight: 600; letter-spacing: .12em; font-size: .85rem; margin-bottom: .3rem; }
+.content .eyebrow { color: var(--mauve-text); font-weight: 600; letter-spacing: .12em; font-size: .85rem; margin-bottom: .3rem; }
 .content .meta { color: var(--muted); font-size: .9rem; margin-bottom: 1.6rem; }
 .article-card { display:block; background:var(--card); border:1px solid rgba(183,152,145,.25); border-radius:14px; padding:1.6rem; transition:all .3s ease; box-shadow:0 10px 30px -18px rgba(94,43,58,.35); }
 .article-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px -20px rgba(94,43,58,.4); }
@@ -118,4 +119,13 @@ footer a { display: inline-block; }
     .content p, .content li { font-size: 1.02rem; }
     .content blockquote { padding: .9rem 1.1rem; font-size: 1.05rem; }
     .article-card { padding: 1.25rem; }
+}
+
+/* ---------- נגישות ---------- */
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--wine) !important; outline-offset: 2px; }
+footer a:focus-visible { outline-color: #fff; }
+footer a { display: inline-block; min-height: 24px; min-width: 24px; line-height: 24px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

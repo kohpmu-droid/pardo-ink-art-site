@@ -209,13 +209,13 @@ def main():
         for a in g:
             cards.append(
                 '                <a href="%s" class="article-card">\n'
-                '                    <span class="text-xs text-[var(--mauve)]">%s</span>\n'
+                '                    <span class="text-xs text-[var(--mauve-text)]">%s</span>\n'
                 '                    <h3 class="text-xl font-bold accent-wine mb-2">%s</h3>\n'
                 '                    <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: %s.</p>\n'
                 '                    <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>\n'
                 '                </a>' % (a["slug"], label, md(a["title"]), md(a["focus"])))
     # הכותרת לא מסתיימת ב"פירסינג": refresh_counts מחפש את המילה הזו לפני </h2>
-    idx = """            <div role="button" tabindex="0" onclick="toggleCat('cat-aftercare', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-aftercare', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
+    idx = """            <div role="button" tabindex="0" aria-expanded="false" aria-controls="cat-aftercare" onclick="toggleCat('cat-aftercare', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-aftercare', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
                 <div aria-hidden="true" class="w-28 h-28 md:w-40 md:h-40 rounded-2xl shadow-lg border border-[var(--mauve)]/25 shrink-0 flex items-center justify-center bg-white"><i class="fas fa-hand-holding-medical accent-wine text-4xl"></i></div>
                 <div class="text-right flex-1">
                     <h2 class="text-2xl font-bold accent-wine">פירסינג: הוראות טיפול לפי סוג</h2>

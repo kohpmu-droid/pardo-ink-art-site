@@ -33,6 +33,8 @@
         </div></div>
     </nav>
 
+    <main>
+
     <section class="py-16">
         <div class="max-w-6xl mx-auto px-4 text-center">
             <p class="accent-mauve text-sm font-semibold tracking-widest mb-2 uppercase">Pardo Ink Art</p>
@@ -44,7 +46,7 @@
             <div class="max-w-xl mx-auto -mt-6 mb-12" role="search">
                 <label for="article-search" class="sr-only">חיפוש במאמרים</label>
                 <div class="relative">
-                    <i class="fas fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-4 text-[var(--mauve)] pointer-events-none" aria-hidden="true"></i>
+                    <i class="fas fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-4 text-[var(--mauve-text)] pointer-events-none" aria-hidden="true"></i>
                     <input id="article-search" type="search" autocomplete="off" enterkeyhint="search"
                         placeholder="חיפוש מאמר: הליקס, החלמה, כאב, לייזר…"
                         class="w-full bg-[var(--card)] border border-[#b79891]/40 rounded-full py-3 pr-11 pl-5 text-right shadow-sm focus:outline-none focus:border-[var(--wine)]">
@@ -52,7 +54,7 @@
                 <p id="article-search-status" class="text-sm text-[var(--muted)] mt-3 min-h-[1.25rem]" aria-live="polite"></p>
             </div>
 
-            <div role="button" tabindex="0" onclick="toggleCat('cat-tattoo', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-tattoo', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
+            <div role="button" tabindex="0" aria-expanded="false" aria-controls="cat-tattoo" onclick="toggleCat('cat-tattoo', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-tattoo', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
                 <img src="images/tattoo-articles.jpg" alt="פרדו אינק ארט — אמנות הקעקוע" loading="lazy" class="w-28 h-28 md:w-40 md:h-40 object-cover rounded-2xl shadow-lg border border-[var(--mauve)]/25 shrink-0">
                 <div class="text-right flex-1">
                     <h2 class="text-2xl font-bold accent-wine flex items-center gap-2"><i class="fas fa-pen-nib"></i> קעקועים</h2>
@@ -63,430 +65,430 @@
             <div id="cat-tattoo" class="hidden mb-14">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-right">
                 <a href="article-tattoo-course-digital-or-studio.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קורס קעקועים דיגיטלי או אחד על אחד — מה מתאים לך?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מסלול דיגיטלי או אחד על אחד בסטודיו — מה כל אחד נותן, ואיך לבחור לפי המצב שלך.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-eyebrow-pmu-removal-laser-or-remover.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הסרת איפור קבוע בגבות — לייזר או רימובר?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">גבות קבועות שהשתנו בגוון — לייזר או רימובר, ואיך יודעים מה מתאים לפיגמנט שלכם.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-how-to-choose-tattoo-course.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך בוחרים קורס קעקועים — מה לבדוק לפני שמשלמים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">שבע שאלות שכדאי לשאול לפני שנרשמים לקורס קעקועים, כדי לא לשלם פעמיים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-blowout-aging.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">למה קעקועים מתפשטים בעור עם השנים?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קווים שמתרחבים ודיו שנראה מפוזר הם לא סימן שהקעקוע נהרס. מה קורה לדיו בעור לאורך השנים, ואיך מתכננים קעקוע שיזדקן יפה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-laser-aftercare.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">אחרי טיפול לייזר — מה עושים בשבועיים הראשונים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מה תקין אחרי טיפול לייזר, איך שומרים על העור בשבועיים הראשונים, ומתי לפנות לרופא.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-why-fine-line-is-hard-to-learn.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">למה פיין ליין הוא הסגנון הכי קשה ללמוד</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קו דק נראה פשוט. למה דווקא הוא הכי קשה ללמוד, ולמה סבלנות חשובה כאן יותר ממהירות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-laser-fade-before-cover-up.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הבהרה בלייזר לפני קאבר — כשלא צריך להסיר הכול</h3>
                     <p class="text-[var(--muted)] leading-relaxed">להסיר הכול או רק להבהיר? מתי כמה טיפולי לייזר פותחים את הדרך לקאבר עדין ונקי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-back-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על גב — לתכנן קנבס גדול</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הגב הוא אחד הקנבסים הגדולים והמרגשים ביותר לקעקוע — שטח רחב וחלק שמאפשר ליצור יצירה אמיתית עם עומק ופרטים. אם אתם</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-blood-donation.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע ותרומת דם — מה ההנחיות בישראל</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות הנפוצות שאני שומעת היא האם אפשר לתרום דם אחרי קעקוע. התשובה היא כן — אבל יש תקופת המתנה שחשוב להכיר, והיא</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-white-uv-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע לבן ו-UV — האם זה שווה?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקועי לבן וקעקועי UV הם אופנה מסקרנת שמושכת הרבה סקרנות — אבל חשוב להבין מה באמת מקבלים לפני שמחליטים. בואו נדבר בכנות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-geometric-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע גיאומטרי — משמעות וסגנון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקועים גיאומטריים הם אחד הסגנונות הכי נקיים ומרשימים שיש — צורות, קווים וסימטריה שמתחברים לעיצוב הרמוני. מעבר ליופי</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-henna-vs-permanent.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע חינה מול קעקוע קבוע — ההבדלים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הרבה אנשים שואלים אותי אם קעקוע חינה הוא דרך טובה “לנסות” לפני קעקוע קבוע. זו שאלה מצוינת, אבל חשוב להבין שאלה שני</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-ankle-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על קרסול — מה חשוב לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע על הקרסול הוא מהאהובים עליי — עדין, נשי, וקל להסתיר או לחשוף לפי הרצון. עם זאת, זה גם אזור שדורש קצת תשומת לב</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-aging.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך קעקוע נראה בעוד 20 שנה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">“איך זה ייראה בעוד 20 שנה?” — זו אחת השאלות החכמות ביותר שאפשר לשאול לפני קעקוע. קעקוע הוא לכל החיים, וכדאי להבין איך</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-dotwork-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע דוט-וורק (Dotwork) — טכניקה ומראה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">דוט-וורק הוא אחד הסגנונות שאני הכי אוהבת לעבוד בהם — קעקוע שכולו בנוי מנקודות זעירות, בלי קווים מלאים, שיוצרות יחד</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-diabetes.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע וסוכרת — האם אפשר ומה צריך לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות שאני מקבלת הרבה במכון היא האם אפשר להתקעקע כשיש סוכרת. התשובה הקצרה היא שברוב המקרים כן, אבל יש כמה דברים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-season.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע בקיץ מול חורף — מה עדיף להחלמה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות שחוזרות אליי לפני שקובעים תור היא באיזו עונה הכי כדאי להתקעקע. לכל עונה יש יתרונות וחסרונות להחלמה, והבחירה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-sleeping-new-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך לישון עם קעקוע טרי בלי להרוס אותו</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הימים הראשונים אחרי הקעקוע הם הכי חשובים להחלמה, והשינה היא בדיוק החלק שבו אנחנו הכי פחות שולטים. הנה כל מה שכדאי לדעת</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-myths.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מיתוסים על קעקועים שאבד עליהם הכלח</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחרי שנים במקצוע שמעתי כמעט כל אמונה טפלה שיש על קעקועים. חלק מהמיתוסים משעשעים, חלק מרתיעים אנשים בטעות — אז בואו נעשה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-custom-vs-flash-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע בהתאמה אישית מול פלאש — ההבדל</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת ההחלטות הראשונות שכל אחד ואחת צריכים לקבל היא האם לבחור עיצוב מוכן (פלאש) או ללכת על קעקוע בהתאמה אישית. לשתי</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-choosing-tattoo-idea.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מדריך לבחירת רעיון לקעקוע כשאין לך רעיון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הרבה אנשים מגיעים אליי עם תחושה בטן שהם רוצים קעקוע — אבל בלי לדעת בדיוק מה. זה מצב נפוץ לגמרי, ודווקא ממנו יוצאים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-couple-tattoos.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע זוגי — רעיונות ומה כדאי לבדוק</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע זוגי הוא דרך יפה לסמן קשר, חברות או רגע משותף — והוא לא חייב להיות שני חצאיי לב קלאסיים. אני כוכבית, ואני אוהבת</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-rib-tattoo-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על צלעות — כמה זה כואב באמת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע על הצלעות הוא מהיפים והמרגשים שיש — וגם מהמאתגרים מבחינת כאב. אני מאמינה בלדבר בכנות, כך שתדעו למה לצפות ותגיעו</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-itching-healing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">האם קעקוע מגרד בהחלמה? מה תקין ומה לא</h3>
                     <p class="text-[var(--muted)] leading-relaxed">גירוד בזמן ההחלמה של קעקוע הוא כמעט בלתי נמנע — כמעט כל אחד ואחת חווים אותו. אבל איך יודעים אם זה גירוד תקין של החלמה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-over-scars.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על צלקת או מתיחות — האם אפשר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע על צלקת או על סימני מתיחות (סטרצ&#x27;מרקס) הוא בהחלט אפשרי, ולפעמים הוא דרך מעצימה להפוך משהו שהסתרתם למשהו שאתם גאים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-sunscreen.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע וקרם הגנה — למה זה קריטי לצבע</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אם יש דבר אחד שאני מבקשת מכל לקוחה ולקוח לזכור אחרי שהקעקוע החלים, זה קרם הגנה. השמש היא האויב הגדול ביותר של קעקוע יפה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-paramedical-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע פרא-רפואי — טשטוש צלקות ושחזור</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע פרא-רפואי הוא תחום עדין ומרגש שמשלב אמנות עם ריפוי רגשי. הוא עוזר לאנשים להרגיש שלמים יותר עם הגוף שלהם אחרי</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-pregnancy.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע בהיריון — למה ממתינים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות שאני נשאלת לא מעט: אפשר להתקעקע בזמן היריון? התשובה שלי, ושל רוב המקעקעים האחראיים, היא שעדיף להמתין. אני</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-preserving-tattoo-color.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך שומרים על צבעי הקעקוע חיים לאורך שנים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע הוא השקעה לכל החיים, והחדשות הטובה היא ששמירה על צבעים חיים היא בעיקר עניין של הרגלים. הקעקוע ידהה במשך השנים —</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-sleeve-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע שרוול (סליב) — איך מתכננים נכון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע שרוול הוא פרוייקט אמנותי אמיתי — לא קעקוע בודד אלא קומפוזיציה שלמה שעוטפת את הזרוע. תכנון נכון מההתחלה הוא מה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-wrist-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על שורש כף היד — עמידות ודהייה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע על שורש כף היד הוא מהמיקומים האהובים והמבוקשים — הוא עדין, אישי ונמצא בדיוק בשדה הראייה שלכם. אבל דווקא בגלל</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-lettering-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע לטרינג — איך בוחרים פונט וכיתוב</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע לטרינג נראה פשוט — רק מילים — אבל דווקא בגלל שהוא כל כך נקי, כל פרט בו בולט. בחירה נכונה של פונט ושל מיקום היא</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-how-long-tattoo-takes.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה זמן לוקח לעשות קעקוע?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">&quot;כמה זמן זה ייקח?&quot; — שאלה מצוינת שאני אוהבת, כי התשובה עוזרת לכם להתכונן נכון. האמת היא שהזמן משתנה מאוד מקעקוע לקעקוע,</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-floral-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע פרחוני עדין — סגנונות ומשמעויות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקועים פרחוניים הם מהמבוקשים ביותר בסטודיו — ולא במקרה. הפרחים משלבים יופי טבעי, עדינות ומשמעות עמוקה, והם מתאימים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-laser-healing-intervals.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה זמן באמת צריך לחכות בין טיפולי לייזר?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">העור נסגר תוך שבועיים, אבל פינוי הדיו נמשך חודשים. מה אומר המחקר על המרווח הנכון, ולמה למהר זה לא לקצר.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-memorial-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע להנצחת יקר — איך מנציחים באמנות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע להנצחת אדם יקר הוא מהעבודות המרגשות והמכבדות שאני עושה. זו דרך לשאת על הגוף את הזיכרון של מישהו שאוהבים, ואני</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-meaningful-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע עם משמעות אישית — איך בוחרים סמל</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע עם משמעות הוא הרבה יותר מקישוט — הוא סיפור שאתם נושאים על העור. אני אוהבת את הרגעים שבהם אנחנו יושבים יחד</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-shower-after-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מתי מותר להתקלח אחרי קעקוע?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות הראשונות שאני שומעת מכם מיד אחרי הקעקוע היא &quot;מתי מותר להתקלח?&quot;. התשובה חשובה, כי מקלחת נכונה בימים הראשונים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-ink-allergy.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע ואלרגיה לדיו — מה צריך לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אלרגיה לדיו קעקוע היא נדירה יחסית, אבל חשוב שכולם יכירו את הנושא לפני שמתקעקעים. כאמנית שמלווה אתכם, אני רוצה שתגיעו</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-swimming-after-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מתי אפשר להיכנס לים ולבריכה אחרי קעקוע?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">בקיץ הישראלי זו כמעט השאלה הכי נפוצה שלכם: &quot;מתי אפשר סוף סוף לחזור לים ולבריכה?&quot;. אני מבינה את הפיתוי, אבל קצת סבלנות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-exercise-after-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">אימון וספורט אחרי קעקוע — מתי חוזרים?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אם אתם אנשי כושר, סביר שכבר בתור אתם חושבים מתי אפשר לחזור לאימון. חשוב לי שתשמרו על הכושר וגם על הקעקוע — אז בואו נדבר</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-black-grey-vs-color.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">בלאק אנד גריי מול צבעוני — מה לבחור?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת ההחלטות המשמעותיות בתכנון קעקוע היא האם ללכת על בלאק אנד גריי או על צבע. אין תשובה נכונה אחת — יש את מה שמתאים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-faded-tattoo-refresh-remove.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע דהוי — לרענן או להסיר?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע שהתדהה עם השנים הוא לא סוף הדרך — לפעמים דווקא ההזדמנות לתת לו חיים חדשים. אני כוכבית, ואני רוצה לעזור לכם ולכן</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-questions-for-tattoo-artist.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">שאלות שחובה לשאול את המקעקע לפני שמתחילים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע נשאר איתכם לכל החיים, ולכן מגיע לכם ולכן להרגיש בטוחים לגמרי לפני שמתחילים. אני כוכבית, ואני תמיד מעודדת את</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-finger-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע על אצבע — למה הוא דוהה מהר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקועי אצבע הם מהבקשות הכי חמודות שמגיעות אליי — קטנים, עדינים ומלאי משמעות. אבל חשוב שתדעו וכן שתדעו מראש: האצבע היא</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-fixing-bad-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">תיקון קעקוע שנעשה גרוע — מה אפשר לעשות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע שלא יצא כמו שקיוויתם זו תחושה מתסכלת, אבל כמעט תמיד יש פתרון. אני כוכבית, ולאורך השנים ראיתי המון מקרים שנראו</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-red-swollen.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע אדום, נפוח או מגרד — מתי לדאוג?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קצת אדמומיות ונפיחות ביום-יומיים הראשונים אחרי קעקוע זה נורמלי לגמרי — הגוף פשוט מגיב לפצע קטן. אבל חשוב לדעת להבחין</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-small-minimalist-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע מינימליסטי קטן — רעיונות ומה לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קעקוע קטן ומינימליסטי הוא דרך מושלמת להתחיל — עדין, אישי, וקל יחסית להחלמה. אבל “קטן” לא אומר “פשוט”.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-first-tattoo-women.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע ראשון לנשים — כל מה שחשוב לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הקעקוע הראשון הוא רגע מרגש. כאישה שמקעקעת נשים רבות, אני יודעת כמה חשוב להרגיש בנוח, בטוחה ובידיים טובות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-micro-realism-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מיקרו ריאליזם — הכול על סגנון הקעקוע</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מיקרו ריאליזם הוא אחד הסגנונות המרשימים והמאתגרים ביותר — ריאליזם מלא בקנה מידה זעיר. זה אחד התחומים שבהם אני מתמחה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tattoo-peeling.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע מתקלף — האם זה נורמלי ומה עושים?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הקעקוע החדש מתחיל להתקלף ונבהלתם? קחו אוויר — זה שלב נורמלי לחלוטין בהחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-fine-line-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">FINE LINE</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">FINE LINE</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קעקוע פיין ליין — מה זה ולמי זה מתאים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">קווים דקים, עדינים ומדויקים שיוצרים מראה נקי ואלגנטי — אחד הסגנונות המבוקשים ביותר היום.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
                 <a href="article-tattoo-price-israel.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PRICING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PRICING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה עולה קעקוע בישראל? מה משפיע על המחיר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אין מחיר אחיד לקעקוע, כי כל עבודה שונה — הנה מה שבאמת קובע את המחיר.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
                 <a href="article-choosing-first-tattoo.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך בוחרים את הקעקוע הראשון?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">כל מה שחשוב לדעת לפני הקעקוע הראשון — מיקום, גודל, סגנון, בחירת מקעקע, כאב והחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-laser-removal-explained.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">LASER REMOVAL</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">LASER REMOVAL</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך עובדת הסרת קעקועים בלייזר?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">איך לייזר Q-Switch מפרק את הפיגמנט, כמה טיפולים נדרשים, ותהליך ההחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-ink-in-skin.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO · מחקר</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO · מחקר</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך הדיו יושב בעור ולמה קעקוע דוהה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">המדע מאחורי הקעקוע: מקרופאגים, גודל חלקיק הפיגמנט, ולמה קעקוע נשאר קבוע ובכל זאת מתרכך.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-perfect-tattoo-guide.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO · מדריך מלא</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO · מדריך מלא</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">המדריך המלא לקעקוע המושלם</h3>
                     <p class="text-[var(--muted)] leading-relaxed">כל השלבים במקום אחד: בחירת מקעקע, עיצוב ומיקום, הכנה ליום הקעקוע, טיפול והחלמה ושדרוגים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-laser-removal-breastfeeding.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">LASER · מחקר</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">LASER · מחקר</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הסרת קעקוע בלייזר בתקופת ההנקה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">האם מותר, ולמה ההמלצה היא להמתין — הסבר מבוסס-מחקר על נדידת פיגמנט, עם מקורות מדעיים בלבד.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-how-much-tattoo-hurts.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב קעקוע?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מפת כאב לפי אזורי הגוף, מה משפיע על הכאב ואיך מפחיתים אותו.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-tattoo-healing-time.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה זמן לוקח לקעקוע להחלים?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">שלבי ההחלמה שבוע אחר שבוע, סימנים תקינים ומתי לדאוג.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-tattoo-aftercare-ointment.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מה למרוח על קעקוע חדש</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מדריך משחות וטיפול: מה כן ומה לא, ושגרה יומית פשוטה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-tattoo-cover-up.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">קאבר אפ — לכסות קעקוע ישן</h3>
                     <p class="text-[var(--muted)] leading-relaxed">עקרונות עיצוב, מתי צריך הבהרת לייזר ומה חשוב לבדוק.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-first-tattoo-mistakes.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">TATTOO</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">TATTOO</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">10 טעויות נפוצות בקעקוע ראשון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">ואיך להימנע מהן — מבחירת מקעקע ועד החלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
@@ -496,7 +498,7 @@
             </div>
 
 <!-- AFTERCARE-CARDS-START -->
-            <div role="button" tabindex="0" onclick="toggleCat('cat-aftercare', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-aftercare', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
+            <div role="button" tabindex="0" aria-expanded="false" aria-controls="cat-aftercare" onclick="toggleCat('cat-aftercare', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-aftercare', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
                 <div aria-hidden="true" class="w-28 h-28 md:w-40 md:h-40 rounded-2xl shadow-lg border border-[var(--mauve)]/25 shrink-0 flex items-center justify-center bg-white"><i class="fas fa-hand-holding-medical accent-wine text-4xl"></i></div>
                 <div class="text-right flex-1">
                     <h2 class="text-2xl font-bold accent-wine">פירסינג: הוראות טיפול לפי סוג</h2>
@@ -507,49 +509,49 @@
             <div id="cat-aftercare" class="hidden mb-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-right">
                 <a href="article-aftercare-lobe.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג תנוך (לוב)</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: לחץ בשינה, ותנוך שמתנפח סביב עגיל קצר מדי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-vertical-lobe.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג ורטיקל לוב</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: תעלה ארוכה בתוך רקמה רכה, ושני קצוות שנתפסים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-helix.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג הליקס עליון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: שינה על הצד, שיער ומברשת.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-mid-helix.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג הליקס אמצעי</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: הנקודה שנשענת ישר על הכרית והטלפון.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-forward-helix.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג פורוורד הליקס</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: קו השיער, איפור ומשקפיים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-flat.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג פלאט</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: לחץ מאחור, בין האוזן לראש.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-conch.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג קונץ'</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: אוזניות, לחות בקערית, ומעבר מוקדם לחישוק.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
                 </a>
                 <a href="article-aftercare-tragus.html" class="article-card">
-                    <span class="text-xs text-[var(--mauve)]">אוזן</span>
+                    <span class="text-xs text-[var(--mauve-text)]">אוזן</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הוראות טיפול: פירסינג טראגוס</h3>
                     <p class="text-[var(--muted)] leading-relaxed">במיוחד כאן: אוזניות, טלפון ומוצרי פנים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">להוראות הטיפול &#8592;</span>
@@ -557,7 +559,7 @@
             </div>
             </div>
 <!-- AFTERCARE-CARDS-END -->
-            <div role="button" tabindex="0" onclick="toggleCat('cat-piercing', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-piercing', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
+            <div role="button" tabindex="0" aria-expanded="false" aria-controls="cat-piercing" onclick="toggleCat('cat-piercing', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat('cat-piercing', this);}" class="cat-header flex items-center gap-5 mb-4 cursor-pointer select-none">
                 <img src="images/piercing-articles.jpg" alt="פרדו אינק ארט — פירסינג מקצועי" loading="lazy" class="w-28 h-28 md:w-40 md:h-40 object-cover rounded-2xl shadow-lg border border-[var(--mauve)]/25 shrink-0">
                 <div class="text-right flex-1">
                     <h2 class="text-2xl font-bold accent-wine flex items-center gap-2"><i class="fas fa-gem"></i> פירסינג</h2>
@@ -568,414 +570,414 @@
             <div id="cat-piercing" class="hidden mb-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-right">
                 <a href="article-jacobs-ladder-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">סולם יעקב — המדריך המלא</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מה זה, למי זה מתאים, איך נראה התהליך, כמה זמן ההחלמה ומה אומר המחקר על הסיכונים.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-male-genital-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · אינטימי · גברים</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · אינטימי · גברים</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג אינטימי לגברים — כל הסוגים ומה אומר המחקר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">Prince Albert, פרנום, אמפלנג ועוד — אנטומיה, החלמה וסיכונים לפי המחקר. דיסקרטי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-teen-piercing-navel-nose.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג בגיל 13 — טבור או נזם?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הבת שלך בת 13 ורוצה עגיל בטבור או נזם? מה ההבדל בהחלמה, בסיכון לצלקת, ומה חשוב להורים לדעת לפני.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-season.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג בחורף מול קיץ — טיפים להחלמה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות שחוזרות אליי: &quot;מתי הכי כדאי לעשות פירסינג — בחורף או בקיץ?&quot; האמת שאפשר בכל עונה, אבל לכל אחת יתרונות ואתגרים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-myths.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מיתוסים על פירסינג שאבד עליהם הכלח</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחרי שנים בעולם הפירסינג שמעתי כמעט כל מיתוס אפשרי. חלקם מצחיקים, חלקם ממש מזיקים. בואו נעשה סדר ונפריך את הנפוצים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-sports-pool-new-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">ספורט ובריכה עם פירסינג טרי</h3>
                     <p class="text-[var(--muted)] leading-relaxed">שאלה שאני מקבלת המון, במיוחד בקיץ: &quot;עשיתי פירסינג, מתי אני יכולה לחזור לאימונים ולבריכה?&quot; בואו נעשה סדר בין ספורט יבש,</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-airport.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג וטיסה — האם עוברים בגלאי מתכות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">לפני טיסה רבים שואלים אותי בחשש: &quot;הפירסינג יצפצף בגלאי המתכות בשדה התעופה?&quot; חדשות טובות — ברוב המקרים זה הרבה פחות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-removal.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">הסרת פירסינג — מתי וכיצד נכון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">לפעמים מגיע הרגע שבו רוצים להסיר פירסינג — משיקולים אישיים, עבודה, או פשוט שינוי טעם. חשוב לי שתדעו מתי זה בטוח להסיר</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-pregnancy.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג בהיריון — מה מותר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">שאלה שאני מקבלת המון בסטודיו: &quot;אני בהיריון, מותר לי לעשות פירסינג?&quot; זו שאלה חשובה, וחשוב לי לתת עליה תשובה כנה ומקצועית</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-jewelry-sizes.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">גדלים ומידות של תכשיטי פירסינג — מדריך</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחד הדברים שהכי מבלבלים לקוחות חדשים הוא עולם המידות של תכשיטי הפירסינג. גֵייג&#x27;, אורך, קוטר — מה כל זה אומר? הכנתי לכם</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-mri.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג ו-MRI — האם צריך להוריד תכשיט</h3>
                     <p class="text-[var(--muted)] leading-relaxed">לפני בדיקת MRI רבים נלחצים: &quot;אני חייב/ת להוריד את כל הפירסינגים?&quot; בואו נעשה סדר בנושא בצורה מקצועית ורגועה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-smiley-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג סמיילי (Smiley) — מה זה וכמה מחלים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג הסמיילי הוא אחד הפירסינגים הכי מסקרנים שאני עושה בסטודיו — קטן, מסתורי, ומבצבץ רק כשאתם מחייכים. במאמר הזה אני</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-double-triple-lobe.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג תנוך כפול ומשולש — עיצוב וריווח</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחד הטרנדים האהובים עליי בסטודיו הוא בניית &quot;קיר&quot; של תנוכים — שניים, שלושה ואפילו יותר חורים בתנוך שיוצרים יחד עיצוב</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-first-jewelry-duration.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה זמן להשאיר את התכשיט הראשון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת הטעויות הכי נפוצות שאני רואה היא החלפה או הוצאה של התכשיט הראשון מוקדם מדי. התכשיט הראשון הוא לא סתם עגיל — הוא חלק</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-closed-piercing-reopen.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג שנסגר — האם אפשר לפתוח מחדש</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות הנפוצות שמגיעות אליי: &quot;היה לי פירסינג שנסגר, אפשר לפתוח אותו מחדש?&quot; התשובה כמעט תמיד כן — אבל יש כמה דברים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-choosing-piercing-jewelry.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך בוחרים תכשיט לפירסינג</h3>
                     <p class="text-[var(--muted)] leading-relaxed">התכשיט שאתם בוחרים לפירסינג הוא הרבה יותר מאסתטיקה — הוא משפיע ישירות על ההחלמה, על הנוחות ועל הבריאות שלכם. אני כוכבית</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-nipple-piercing-breastfeeding.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג בפטמה והנקה — האם אפשר להניק אחרי פירסינג?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">ברוב המקרים אפשר להניק אחרי פירסינג בפטמה. אבל &quot;אפשר&quot; זה לא &quot;בלי השפעה&quot; — מה קורה לצינוריות, מתי מוציאים את התכשיט ומתי נכון לחרר.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-nipple-piercing-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג בפטמה?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">&quot;כמה זה כואב?&quot; — זו השאלה הראשונה שכמעט כל מי ששוקלת פירסינג פטמה שואלת אותי. אני כוכבית פרדו, ואני מאמינה בתשובות כנות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-nostril-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג נחיר (נוזריל) — טיפים והחלמה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג נחיר (נוזריל) הוא אחד הפירסינגים הפופולריים והמחמיאים ביותר — עדין, נשי ומתאים לכמעט כל פרצוף. אני כוכבית פרדו</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-conch-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג קונץ&#x27; — כאב, החלמה ותכשיטים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג קונץ&#x27; הוא אחד הפירסינגים האהובים והורסטיליים בסחוס האוזן, ולא פלא שמרבים שואלים עליו. אני כוכבית פרדו, וריכזתי</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-fully-healed.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך יודעים שפירסינג החלים סופית</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. אחת הטעויות הנפוצות ביותר היא לחשוב שפירסינג החלים רק כי הוא נראה טוב מבחוץ. האמת היא</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-when-change-piercing-jewelry.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מתי אפשר להחליף תכשיט בפירסינג</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. אחת השאלות הכי נפוצות שאני מקבלת היא &quot;מתי אפשר להחליף לתכשיט יפה יותר?&quot;. אני מבינה את</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-lip-labret-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג שפה / לברט — מה חשוב לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. פירסינג שפה ולברט הם מהמבוקשים בסטודיו — אלגנטיים, מדגישים את הפנים ומתאימים להמון</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-infection-doctor.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג וזיהום — מתי לפנות לרופא</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. אחת הדאגות הגדולות אחרי פירסינג היא &quot;איך אדע אם זה זיהום?&quot;. חשוב לדעת שרוב האדמומיות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-new-piercing-donts.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מה אסור לעשות עם פירסינג טרי</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. החדשות הטובה על פירסינג טרי היא שרוב ההחלמה קורה לבד, אם רק לא מפריעים לגוף. הטעויות</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-downsizing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">Downsizing בפירסינג — מה זה ולמה חשוב</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחד הדברים שהכי חשוב לי להסביר ללקוחות שלי אחרי פירסינג הוא ה-Downsizing — החלפה לתכשיט קצר יותר בשלב ההחלמה. זה שלב</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-nipple-piercing-healing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג פטמה — החלמה ובטיחות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג פטמה הוא פירסינג מרשים ואישי, אבל הוא גם דורש סבלנות והבנה של תהליך ההחלמה. אני כוכבית פרדו, ואני רוצה שתגיעו</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-rook-daith-conch.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג רוק, דאייט וקונץ&#x27; — ההבדלים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, אני כוכבית פרדו, וזה אחד השאלות שאני שומעת הכי הרבה בסטודיו: מה ההבדל בין רוק, דאייט וקונץ&#x27;? כולם פירסינגים בסחוס</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-professional-piercing-studio-signs.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">סימנים שהסטודיו לפירסינג מקצועי</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג הוא הליך שיוצר פצע פתוח בגוף — ולכן המקום שבו אתם עושים אותו חשוב לא פחות מהתכשיט עצמו. אני כוכבית פרדו, ואני</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-first-piercing-guide.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג ראשון — מדריך למתחילות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הפירסינג הראשון הוא רגע מרגש, וקצת מלחיץ — וזה בסדר גמור. אני כוכבית פרדו, וריכזתי כאן כל מה שכדאי לכם לדעת כדי להגיע</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-choosing-piercing-studio.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">איך בוחרים סטודיו לפירסינג</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הבחירה של איפה לעשות פירסינג היא ההחלטה החשובה ביותר בתהליך — יותר מבחירת התכשיט ואפילו מבחירת המיקום. אני כוכבית פרדו,</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-industrial-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג תעשייתי (אינדסטריאל) — כאב והחלמה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית. הפירסינג התעשייתי (Industrial) הוא אחד המראות הכי חזקים וסטייליים באוזן — שני חורים בסחוס העליון</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-helix-piercing-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג בהליקס?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית. פירסינג הליקס (הסחוס העליון של האוזן) הוא אחד הפירסינגים הכי אהובים והכי מבוקשים אצלי בסטודיו — ואחת</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tongue-piercing-risks.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג לשון — סיכונים והחלמה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. פירסינג לשון הוא נועז ומגניב, אבל הוא גם פירסינג פומי — כלומר יושב בסביבה מלאת חיידקים</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-saline-solution-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">תמיסת מלח לפירסינג — איך מכינים ומשתמשים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. אחת השאלות הכי נפוצות שאני מקבלת אחרי פירסינג טרי היא איך מנקים אותו נכון — והתשובה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-nickel-allergy-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">אלרגיה לניקל בפירסינג — סימנים ופתרון</h3>
                     <p class="text-[var(--muted)] leading-relaxed">היי, כאן כוכבית מ-Pardo Ink Art. אלרגיה לניקל היא אחת האלרגיות הכי נפוצות בעולם, והיא הסיבה המרכזית לכך שפירסינג &quot;לא</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-bump.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">בליטה ליד הפירסינג (קלואיד/גרנולומה) — מה עושים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הופיעה בליטה קטנה ליד הפירסינג? זה נפוץ, לרוב לא מסוכן — אבל חשוב להבין מה זה כדי לטפל נכון.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tongue-piercing-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג בלשון?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג לשון נשמע מפחיד, אבל מפתיע לטובה: הכאב לרוב קטן — האתגר האמיתי הוא הימים הראשונים של הנפיחות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-needle-vs-gun-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מחט מול אקדח פירסינג — למה מחט בטוחה יותר</h3>
                     <p class="text-[var(--muted)] leading-relaxed">אחת השאלות החשובות ביותר, ורבים לא יודעים: **מחט ואקדח הם לא אותו דבר**. ההבדל מהותי לבטיחות ולהחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-price-israel.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה עולה פירסינג בישראל</h3>
                     <p class="text-[var(--muted)] leading-relaxed">כמה עולה פירסינג? זה תלוי — בעיקר בסוג, בתכשיט ובמי שמבצע. הנה מה שקובע את המחיר, ולמה זול מדי זה סימן אזהרה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-kids-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג לילדים — מה כדאי להורים לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג לילדים הוא החלטה משפחתית, ומגיע עם שאלות רבות. הנה מה שחשוב להורים לדעת כדי שזה יהיה חוויה בטוחה וטובה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-tragus-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג טראגוס — כאב, החלמה וטיפים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הטראגוס — הבליטה הקטנה מול תעלת האוזן — הוא פירסינג מגניב ומעודן שמתאים כמעט לכולם.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-septum-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג ספטום — כמה כואב וכמה מחלים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הספטום הוא מהפירסינגים המגניבים והמבוקשים — וגם אחד המובנים-לא-נכון. הנה האמת על כאב והחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-navel-piercing-suitability.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג טבור — למי זה מתאים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג טבור הוא יפהפה — אבל בניגוד לרוב הפירסינגים, כאן האנטומיה קובעת אם הוא בכלל אפשרי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-helix-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג הליקס — כל מה שצריך לדעת</h3>
                     <p class="text-[var(--muted)] leading-relaxed">ההליקס — פירסינג בסחוס לאורך הקצה החיצוני העליון של האוזן — הוא מהפופולריים, ומהיפים לעיצוב אוזן.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-piercing-infection.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג עם מוגלה או זיהום — איך מזהים ומטפלים</h3>
                     <p class="text-[var(--muted)] leading-relaxed">הפרשה מפירסינג טרי מפחידה הרבה אנשים — אבל לא כל הפרשה היא זיהום. חשוב לדעת להבדיל.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-ear-curation.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">עיצוב אוזן (ear curation) — איך בונים קומפוזיציה</h3>
                     <p class="text-[var(--muted)] leading-relaxed">עיצוב אוזן (Ear Curation) הוא אמנות בפני עצמה — לא סתם “עוד חור”, אלא קומפוזיציה מתוכננת של כמה פירסינגים שיושבים יפה</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
 
                 <a href="article-navel-piercing-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · NAVEL</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · NAVEL</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג בטבור?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">פירסינג הטבור הוא קלאסיקה — אבל כמה זה באמת כואב? התשובה מפתיעה רבים לטובה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
                 <a href="article-baby-ear-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · BABIES</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · BABIES</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג אוזניים לתינוקות — גיל ובטיחות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">נושא רגיש שמעורר הרבה שאלות אצל הורים — מאיזה גיל, למה מחט סטרילית ולא אקדח, ואיך מטפלים אחרי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד &#8592;</span>
                 </a>
                 <a href="article-professional-piercing-guide.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · מדריך מלא</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · מדריך מלא</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג מקצועי — המדריך המלא</h3>
                     <p class="text-[var(--muted)] leading-relaxed">חומר התכשיט (טיטניום F-136), מחט מול אקדח, דיוק אנטומי, זמני החלמה ו-downsizing — עם מקורות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-piercing-after-birth.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">מתי אפשר לעשות פירסינג אחרי לידה?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">כמה זמן להמתין, איך הנקה משפיעה על בחירת התכשיט, ומתי בטוח לחזור.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-piercing-daith-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג דיית'?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">מיקום הדאייט בסחוס, רמת הכאב הצפויה, ההחלמה והאמת על הקלה במיגרנות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-titanium-vs-steel.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">טיטניום מול פלדה כירורגית</h3>
                     <p class="text-[var(--muted)] leading-relaxed">ביו-תאימות, ניקל ואלרגיות, משקל ועמידות, ולמה טיטניום עדיף לפירסינג טרי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-dermal.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · מחקר</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · מחקר</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג דרמל (Microdermal)</h3>
                     <p class="text-[var(--muted)] leading-relaxed">סקירת עומק מדעית: האנטומיה וההשתלה, ההחלמה, סיבוכים, חומרי תכשיט מאושרים והסרה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-genital-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · מחקר</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · מחקר</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג באיברי המין</h3>
                     <p class="text-[var(--muted)] leading-relaxed">סקירה קלינית מקיפה: סיווג הסוגים והאנטומיה, זמני החלמה, סיכונים והמלצות — כולל מקורות.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-female-genital-piercing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · אינטימי</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · אינטימי</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג אינטימי לנשים — סוגי הפירסינג בפות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">VCH, HCH, כריסטינה, שפתיים פנימיות וחיצוניות — אנטומיה, החלמה ומה מבצעים בסטודיו. דיסקרטי.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-ear-piercing-types.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · מדריך</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · מדריך</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">סוגי פירסינג באוזן</h3>
                     <p class="text-[var(--muted)] leading-relaxed">תנוך, הליקס, טראגוס, רוק, דאייט, קונץ' ועוד — מיקום, כאב והחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-nose-piercing-pain.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">כמה כואב פירסינג באף?</h3>
                     <p class="text-[var(--muted)] leading-relaxed">נוזריל מול ספטום — רמת הכאב, מה משפיע והחלמה.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-piercing-healing-times.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING · החלמה</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING · החלמה</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">זמני החלמה של כל סוגי הפירסינג</h3>
                     <p class="text-[var(--muted)] leading-relaxed">טבלה מלאה, למה סחוס מחלים לאט ולמה כאב אינו מדד.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-piercing-not-healing.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">פירסינג שלא מחלים — סיבות ופתרונות</h3>
                     <p class="text-[var(--muted)] leading-relaxed">תכשיט, מידה, מגע, בליטות — ומתי לפנות לרופא.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
                 </a>
                 <a href="article-new-piercing-aftercare.html" class="article-card">
-                    <span class="latin text-xs text-[var(--mauve)]">PIERCING</span>
+                    <span class="latin text-xs text-[var(--mauve-text)]">PIERCING</span>
                     <h3 class="text-xl font-bold accent-wine mb-2">טיפול בפירסינג חדש — מדריך מלא</h3>
                     <p class="text-[var(--muted)] leading-relaxed">סליין, מה כן ומה לא, טיפול לפי אזור וסימני זיהום.</p>
                     <span class="accent-wine font-semibold text-sm mt-3 inline-block">קראו עוד ←</span>
@@ -985,6 +987,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="bg-wine py-10 text-center text-[#f3e7e0]">
         <div class="max-w-6xl mx-auto px-4">

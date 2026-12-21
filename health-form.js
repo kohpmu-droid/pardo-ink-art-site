@@ -153,8 +153,8 @@
         }
         return head + `
         <div class="q" data-q="${q.key}"${q.group ? ` data-group="${esc(q.group)}"` : ''}>
-            <div class="q-text">${esc(q.text)}</div>
-            <div class="yn">
+            <div class="q-text" id="qt_${esc(q.key)}">${esc(q.text)}</div>
+            <div class="yn" role="radiogroup" aria-labelledby="qt_${esc(q.key)}">
                 <label><input type="radio" name="q_${q.key}" value="לא"> לא</label>
                 <label><input type="radio" name="q_${q.key}" value="כן"> כן</label>
             </div>

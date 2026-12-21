@@ -29,7 +29,7 @@ def card(video_id, title):
     return (
         '                <div class="card rounded-2xl overflow-hidden">\n'
         '                    <div class="relative w-full bg-black" style="aspect-ratio:9/16;">\n'
-        '                        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/%s" title="%s" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>\n'
+        '                        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/%s" title="סרטון יוטיוב: %s" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>\n'
         '                    </div>\n'
         '                    <div class="p-5 text-right">\n'
         '                        <h3 class="text-base font-bold accent-wine mb-2 leading-snug">%s</h3>\n'

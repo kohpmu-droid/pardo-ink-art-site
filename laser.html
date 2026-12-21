@@ -39,6 +39,8 @@
         </div>
     </nav>
 
+    <main>
+
     <section class="py-14">
         <div class="max-w-3xl mx-auto px-4 text-center">
             <p class="accent-mauve text-sm font-semibold tracking-widest mb-2 uppercase">Pardo Ink Art</p>
@@ -57,7 +59,7 @@
         </div>
     </section>
 
-    <main class="content max-w-3xl mx-auto px-4 pb-4">
+    <div class="content max-w-3xl mx-auto px-4 pb-4">
         <h2>מה אפשר להסיר</h2>
         <ul>
             <li><strong>קעקועים</strong> — מקצועיים וחובבניים, בכל הגוף.</li>
@@ -109,7 +111,7 @@
         <p class="text-sm" style="color:var(--muted)">הסרת איפור קבוע בגבות — 300&#8362; בלייזר, 500&#8362; ברמובר. רכישת סדרה משתלמת כמעט תמיד, כי הסרה היא תהליך ולא טיפול בודד. <a href="laser-prices.html" class="accent-wine underline">למחירון המלא</a></p>
 
         <p class="text-sm mt-8" style="color:var(--muted)">המידע בעמוד זה הוא הסבר מקצועי כללי ואינו מחליף ייעוץ רפואי. התוכנית האישית נקבעת אחרי פגישת ייעוץ ומילוי הצהרת בריאות.</p>
-    </main>
+    </div>
 
     <section class="py-12">
         <div class="max-w-7xl mx-auto px-4 text-center">
@@ -129,6 +131,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="bg-wine py-14 text-center text-[#f3e7e0]">
         <div class="max-w-7xl mx-auto px-4">
@@ -206,6 +209,7 @@
                     link.className = 'block w-full h-full';
                     tile.appendChild(link);
                     link.appendChild(img);
+                    link.focus();
                 });
                 g.appendChild(tile);
             });

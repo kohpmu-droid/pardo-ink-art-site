@@ -38,6 +38,8 @@
         </div>
     </nav>
 
+    <main>
+
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="accent-mauve text-sm font-semibold tracking-widest mb-2 uppercase">Pardo Ink Art</p>
@@ -102,6 +104,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="bg-wine py-14 text-center text-[#f3e7e0]">
         <div class="max-w-7xl mx-auto px-4">
@@ -253,10 +256,11 @@
                 tile.className = 'aspect-square overflow-hidden rounded-lg relative';
                 tile.innerHTML =
                     '<img src="' + src + '" loading="lazy" alt="' + alt + '" class="w-full h-full object-cover img-soft" style="filter:blur(22px);transform:scale(1.15)">' +
-                    '<button type="button" aria-label="הצגת תמונה של ' + alt + '" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-1 px-2 text-center text-[#f7efe9]" style="background:rgba(59,42,42,.72)">' +
+                    '<button type="button" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-1 px-2 text-center text-[#f7efe9]" style="background:rgba(59,42,42,.72)">' +
                     '<i class="fas fa-eye-slash text-lg mb-1"></i>' +
                     '<span class="text-xs sm:text-sm font-semibold">תוכן אינטימי</span>' +
-                    '<span class="text-[11px] sm:text-xs opacity-90">לחצו לצפייה</span></button>';
+                    '<span class="text-[11px] sm:text-xs opacity-90">לחצו לצפייה</span>' +
+                    '<span class="sr-only">: ' + alt + '</span></button>';
                 tile.querySelector('button').addEventListener('click', function (ev) {
                     // בלי עצירה, אותה לחיצה עצמה הייתה ממשיכה לקישור שנוצר כאן
                     ev.stopPropagation();
@@ -270,6 +274,7 @@
                     link.className = 'block w-full h-full';
                     tile.appendChild(link);
                     link.appendChild(img);
+                    link.focus();
                 });
                 g.appendChild(tile);
             });
