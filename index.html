@@ -371,7 +371,7 @@
     <!-- Hero -->
     <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center px-4 pt-24 pb-16">
         <div class="max-w-3xl mx-auto flex flex-col items-center">
-            <img src="logo.svg" alt="Pardo Ink Art Logo" class="w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 object-contain logo-float mb-6 md:mb-8">
+            <img src="logo.svg" alt="הלוגו של פרדו אינק ארט" class="w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 object-contain logo-float mb-6 md:mb-8">
             <p class="latin text-sm md:text-base tracking-[0.25em] text-[var(--mauve-text)] mb-4 uppercase">Pardo Ink Art</p>
             <h1 class="text-4xl md:text-6xl font-bold accent-wine mb-5">פרדו אינק ארט</h1>
             <p class="text-lg md:text-2xl text-[var(--ink)] mb-3 font-medium">קליניקה וסטודיו בוטיק לקעקועים ופירסינג בכרמי גת</p>
@@ -496,7 +496,7 @@
                     </div>
                     <div class="shrink-0 flex flex-col sm:flex-row gap-3">
                         <a href="piercing.html" class="bg-[var(--sand)] text-[var(--wine-deep)] font-bold px-7 py-4 rounded-full hover:bg-white transition flex items-center justify-center gap-2"><i class="fas fa-images"></i> גלריית פירסינג</a>
-                        <a href="https://wa.me/972552845920" target="_blank" rel="noopener" class="border border-[var(--sand)] text-[var(--sand)] font-bold px-7 py-4 rounded-full hover:bg-[var(--sand)] hover:text-[var(--wine-deep)] transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> לתיאום</a>
+                        <a href="https://wa.me/972552845920" target="_blank" rel="noopener" class="border border-[var(--sand)] text-[var(--sand)] font-bold px-7 py-4 rounded-full hover:bg-[var(--sand)] hover:text-[var(--wine-deep)] transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> לתיאום<span class="sr-only"> פירסינג בוואטסאפ</span></a>
                     </div>
                 </div>
             </div>
@@ -567,7 +567,7 @@
             <div class="card p-8 md:p-12 rounded-2xl">
                 <div class="text-center mb-9">
                     <p class="latin text-sm tracking-[0.2em] text-[var(--mauve-text)] mb-2">Let's create something meaningful</p>
-                    <h2 class="text-3xl font-bold accent-wine mb-2">✨ זה הזמן לקחת את הצעד הבא ✨</h2>
+                    <h2 class="text-3xl font-bold accent-wine mb-2"><span aria-hidden="true">✨</span> זה הזמן לקחת את הצעד הבא <span aria-hidden="true">✨</span></h2>
                     <p class="text-[var(--muted)]">מלאי פרטים ונדבר בוואטסאפ</p>
                 </div>
                 <form id="contact-form" class="space-y-5">
@@ -595,8 +595,8 @@
                     <label for="cf-message" class="block text-right font-semibold mb-2">פרטים נוספים</label>
                     <textarea id="cf-message" rows="4" placeholder="ספרי לי קצת על מה שאת מחפשת..." class="w-full px-4 py-4 rounded-lg text-right"></textarea>
                     </div>
-                    <button type="submit" class="btn-wine w-full py-5 rounded-lg font-bold text-lg flex items-center justify-center gap-3"><i class="fab fa-whatsapp text-2xl"></i> יאללה כוכבית, תחזרי אליי 🖤</button>
-                    <p class="text-center text-[var(--muted)] text-xs">הפנייה תיפתח בוואטסאפ עם הפרטים מוכנים לשליחה.</p>
+                    <button type="submit" aria-describedby="cf-note" class="btn-wine w-full py-5 rounded-lg font-bold text-lg flex items-center justify-center gap-3"><i class="fab fa-whatsapp text-2xl"></i> יאללה כוכבית, תחזרי אליי <span aria-hidden="true">🖤</span></button>
+                    <p id="cf-note" class="text-center text-[var(--muted)] text-xs">הפנייה תיפתח בוואטסאפ עם הפרטים מוכנים לשליחה.</p>
                 </form>
             </div>
         </div>
