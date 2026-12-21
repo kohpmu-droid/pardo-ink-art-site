@@ -7,13 +7,8 @@ CHANNEL_ID = "UC3aPahvGhEkosbIr8hBCcyg"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
 BLOG = pathlib.Path(__file__).resolve().parent.parent / "blog.html"
 N = 6
-# סרטונים בלי כתוביות בעברית (נבדק 21.12.2026). כוכבית ביקשה שלא יופיעו בבלוג.
-# אחרי שמוסיפים לסרטון כתוביות בעברית ביוטיוב, מוחקים את השורה שלו והוא חוזר.
-EXCLUDE = {
-    "85LIyPoEdks",  # 15 בדצמבר 2026
-    "cQuX5BuvyUY",  # קעקוע בפנים קליגרפיה
-    "6RrB7zY3u-I",  # 24 בנובמבר 2026
-}
+# סרטונים שלא יופיעו בבלוג (מזהה יוטיוב). כרגע אין.
+EXCLUDE = set()
 START, END = "<!-- YT:START -->", "<!-- YT:END -->"
 
 def fetch_feed():
