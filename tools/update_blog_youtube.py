@@ -7,6 +7,13 @@ CHANNEL_ID = "UC3aPahvGhEkosbIr8hBCcyg"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
 BLOG = pathlib.Path(__file__).resolve().parent.parent / "blog.html"
 N = 6
+# סרטונים בלי כתוביות בעברית (נבדק 21.12.2026). כוכבית ביקשה שלא יופיעו בבלוג.
+# אחרי שמוסיפים לסרטון כתוביות בעברית ביוטיוב, מוחקים את השורה שלו והוא חוזר.
+EXCLUDE = {
+    "85LIyPoEdks",  # 15 בדצמבר 2026
+    "cQuX5BuvyUY",  # קעקוע בפנים קליגרפיה
+    "6RrB7zY3u-I",  # 24 בנובמבר 2026
+}
 START, END = "<!-- YT:START -->", "<!-- YT:END -->"
 
 def fetch_feed():
@@ -21,7 +28,7 @@ def parse(xml):
         title = re.search(r"<title>([^<]*)</title>", entry)
         if vid and title:
             vids.append((vid.group(1).strip(), html.unescape(title.group(1).strip())))
-    return vids[:N]
+    return [v for v in vids[:N] if v[0] not in EXCLUDE]
 
 def card(video_id, title):
     safe = html.escape(title)
@@ -42,7 +49,7 @@ def card(video_id, title):
 def main():
     vids = parse(fetch_feed())
     if not vids:
-        print("ERROR: no videos parsed from feed", file=sys.stderr)
+        print("ERROR: no videos to show (empty feed or all excluded)", file=sys.stderr)
         return 1
     block = "\n" + "\n".join(card(v, t) for v, t in vids) + "\n"
     src = BLOG.read_text(encoding="utf-8")
